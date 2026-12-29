@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#07080c" />
+  <meta name="description" content="INK: un juego de cartas y decisiones en una ciudad de neón. Limpia tus tatuajes, enfrenta tus ecos y reencarna." />
+  <title>INK — Card Game</title>
+  <link rel="icon" href="assets/art/marcaris-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <section id="title-screen" class="screen active">
+      <img class="logo-mark" src="assets/art/marcaris-logo.jpg" alt="Emblema de los Marcaris" />
+      <div class="eyebrow">Card game · ciudad de neón</div>
+      <h1>INK</h1>
+      <p class="tagline">Cada tatuaje es un eco de tu pasado. Desliza la carta, elige un camino y limpia la tinta que te ata a la ciudad.</p>
+      <div class="stack">
+        <button class="btn primary" id="btn-new">Nueva historia</button>
+        <button class="btn" id="btn-continue" disabled>Continuar</button>
+        <button class="btn ghost" id="btn-howto">Cómo se juega</button>
+      </div>
+    </section>
+
+    <section id="game-screen" class="screen">
+      <div class="hud">
+        <div class="stat karma"><span>Karma</span><strong id="stat-karma">100</strong></div>
+        <div class="stat clean"><span>Clean</span><strong id="stat-clean">0</strong></div>
+        <div class="stat ink"><span>INK</span><strong id="stat-ink">0</strong></div>
+      </div>
+
+      <div class="stage" id="stage">
+        <article class="card" id="card">
+          <div class="card-art" id="card-art"></div>
+          <div class="preview" id="preview"><strong id="preview-text"></strong></div>
+          <div class="card-body">
+            <div class="speaker" id="card-speaker">La ciudad</div>
+            <h2 id="card-title">INK</h2>
+            <p id="card-text"></p>
+            <div class="compass" id="compass"></div>
+          </div>
+        </article>
+        <div class="tutorial" id="tutorial">Desliza la carta o toca una dirección. Norte es esperanza, este es riesgo, oeste es cautela y sur es rechazo.</div>
+      </div>
+
+      <footer class="footer">
+        <div class="meta">Reborns: <strong id="stat-reborns">0</strong></div>
+        <div class="level-wrap">
+          <div class="meta">Nivel <strong id="stat-level">1</strong></div>
+          <div class="level-bar"><i id="stat-xp"></i></div>
+        </div>
+        <div class="footer-actions">
+          <button class="icon-btn" id="btn-music" title="Música">♪</button>
+          <button class="icon-btn" id="btn-bitacora" title="Bitácora">☰</button>
+        </div>
+      </footer>
+    </section>
+
+    <aside class="panel" id="bitacora-panel">
+      <header>
+        <h2>Bitácora</h2>
+        <button class="btn ghost" id="btn-close-bitacora">Cerrar</button>
+      </header>
+      <div class="tabs">
+        <button class="tab active" data-tab="tattoos">Tatuajes</button>
+        <button class="tab" data-tab="log">Decisiones</button>
+        <button class="tab" data-tab="market">Market</button>
+      </div>
+      <div class="panel-body" id="bitacora-body"></div>
+    </aside>
+
+    <section class="minigame" id="minigame">
+      <header>
+        <h2 id="minigame-title">Desafío</h2>
+        <p class="muted" id="minigame-help"></p>
+      </header>
+      <div id="minigame-body"></div>
+    </section>
+
+    <div class="overlay-msg" id="dialog">
+      <div class="dialog">
+        <h3 id="dialog-title">INK</h3>
+        <p id="dialog-text"></p>
+        <button class="btn primary" id="dialog-ok">Seguir</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="music" loop src="assets/audio/ink-theme.mp3"></audio>
+  <script src="js/story-gen.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
