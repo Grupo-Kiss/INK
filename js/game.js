@@ -550,6 +550,7 @@
 
   function onPointerDown(e) {
     if (busy || els.bitacora.classList.contains("active") || els.minigame.classList.contains("active")) return;
+    if (e.target.closest("button")) return;
     drag = { x: e.clientX, y: e.clientY, dx: 0, dy: 0 };
     els.card.setPointerCapture(e.pointerId);
     hideTutorial();
