@@ -17,11 +17,13 @@ Repositorio: [Grupo-Kiss/INK](https://github.com/Grupo-Kiss/INK)
 - Oeste: decisión conservadora
 - Sur: decisión pesimista
 - Bitácora: tatuajes removidos, historial y market
+- Karma, Clean e INK: toca los números de arriba para leer qué hace cada uno
 - Pantalla completa: botón en el título, icono en la partida o tecla F
+- El primer tramo es una guía corta: enseña a tocar, deslizar y leer la brújula antes de la historia de Thom
 
 ## Historia
 
-El primer nivel sigue el umbral de la redención: el sabio, la cueva, el mercado, el guerrero Marcaris y el ritual del pájaro de plumas verdes. Después, la ciudad genera encuentros con el mismo sistema de [inkstory](https://moroarte.com/games/inkstory.html): personaje, lugar, acción y una nueva decisión.
+Una guía corta enseña a jugar. Después, el primer nivel sigue el umbral de la redención: el sabio, la cueva, el mercado, el guerrero Marcaris y el ritual del pájaro de plumas verdes. Luego, la ciudad genera encuentros con el mismo sistema de [inkstory](https://moroarte.com/games/inkstory.html): personaje, lugar, acción y una nueva decisión.
 
 Si el karma llega a 0, reencarnas. Conservas Clean, INK, nivel y la bitácora.
 

@@ -53,7 +53,7 @@
     level: 1,
     xp: 0,
     reborns: 0,
-    nodeId: "intro-city",
+    nodeId: "tutorial-welcome",
     mode: "story",
     flags: {},
     tattoos: [],
@@ -105,7 +105,29 @@
     els.reborns.textContent = state.reborns;
     els.level.textContent = state.level;
     els.xp.style.width = `${state.xp % 100}%`;
-    els.tutorial.style.display = state.tutorialHidden ? "none" : "block";
+    const hideHint = state.tutorialHidden || Boolean(currentCard && currentCard.guide);
+    els.tutorial.style.display = hideHint ? "none" : "block";
+  }
+
+  const STAT_INFO = {
+    karma: {
+      title: "Karma",
+      text: "El karma es tu vida. Casi cada decisión gasta un poco. Si llega a 0, reencarnas: vuelves a empezar en la ciudad y conservas Clean, INK, nivel y la bitácora."
+    },
+    clean: {
+      title: "Clean",
+      text: "Clean son puntos de limpieza. Los ganas al decidir y al superar desafíos. Cuando tienes suficientes, un Marcaris te ofrece el ritual para remover un tatuaje."
+    },
+    ink: {
+      title: "INK",
+      text: "INK es la tinta de las historias. Sube cuando remueves un tatuaje y recuperas su eco. En el market de la bitácora puedes cambiar INK por Clean."
+    }
+  };
+
+  function showStatInfo(key) {
+    const info = STAT_INFO[key];
+    if (!info) return;
+    showDialog(info.title, info.text);
   }
 
   function showDialog(title, text) {
@@ -210,7 +232,7 @@
       currentCard = makeCityCard();
       return currentCard;
     }
-    const node = INK_DATA.nodes[state.nodeId] || INK_DATA.nodes["intro-city"];
+    const node = INK_DATA.nodes[state.nodeId] || INK_DATA.nodes["tutorial-welcome"];
     currentCard = { id: state.nodeId, ...node };
     return currentCard;
   }
@@ -385,40 +407,48 @@
 
   function startTargets(resolve) {
     els.minigameTitle.textContent = "Tiro al blanco";
-    els.minigameHelp.textContent = "Toca 6 marcas de neón antes de que se apaguen.";
-    els.minigameBody.innerHTML = `<div class="targets" id="targets"></div><p class="muted" id="mg-score">0 / 6</p>`;
+    els.minigameHelp.textContent = "Toca 4 marcas de neón. Cada una dura unos segundos.";
+    els.minigameBody.innerHTML = `<div class="targets" id="targets"></div><p class="muted" id="mg-score">0 / 4</p>`;
     const box = document.getElementById("targets");
     let hits = 0;
     let left = 6;
+    let closed = false;
+    const finish = (won) => {
+      if (closed) return;
+      closed = true;
+      endMinigame(resolve, won);
+    };
     const spawn = () => {
-      if (left <= 0) return endMinigame(resolve, hits >= 4);
+      if (closed) return;
+      if (hits >= 4) return finish(true);
+      if (left <= 0) return finish(hits >= 4);
       const t = document.createElement("button");
       t.className = "target";
-      t.style.left = `${10 + Math.random() * 70}%`;
-      t.style.top = `${10 + Math.random() * 60}%`;
+      t.style.left = `${8 + Math.random() * 68}%`;
+      t.style.top = `${8 + Math.random() * 58}%`;
       t.onclick = () => {
+        if (closed || !t.isConnected) return;
         hits += 1;
         left -= 1;
-        document.getElementById("mg-score").textContent = `${hits} / 6`;
+        document.getElementById("mg-score").textContent = `${hits} / 4`;
         t.remove();
         spawn();
       };
       box.appendChild(t);
       setTimeout(() => {
-        if (t.isConnected) {
-          left -= 1;
-          t.remove();
-          spawn();
-        }
-      }, 1400);
+        if (closed || !t.isConnected) return;
+        left -= 1;
+        t.remove();
+        spawn();
+      }, 2800);
     };
     spawn();
   }
 
   function startHypnosis(resolve) {
     els.minigameTitle.textContent = "Hipnosis";
-    els.minigameHelp.textContent = "Mantén pulsado y suelta cuando la barra esté en la zona clara.";
-    els.minigameBody.innerHTML = `<div class="meter"><i id="hypno-bar"></i></div><button class="btn primary" id="hypno-btn">Sostener</button>`;
+    els.minigameHelp.textContent = "Mantén pulsado y suelta cuando la barra esté en la zona verde.";
+    els.minigameBody.innerHTML = `<div class="meter"><i id="hypno-bar"></i><b class="meter-zone"></b></div><button class="btn primary" id="hypno-btn">Sostener</button>`;
     const bar = document.getElementById("hypno-bar");
     const btn = document.getElementById("hypno-btn");
     let value = 0;
@@ -426,7 +456,7 @@
     let holding = false;
     const timer = setInterval(() => {
       if (!holding) return;
-      value += dir * 4;
+      value += dir * 3;
       if (value >= 100 || value <= 0) dir *= -1;
       bar.style.width = `${value}%`;
     }, 40);
@@ -434,11 +464,14 @@
       if (!holding) return;
       holding = false;
       clearInterval(timer);
-      endMinigame(resolve, value > 62 && value < 86);
+      endMinigame(resolve, value >= 58 && value <= 90);
     };
-    btn.addEventListener("pointerdown", () => { holding = true; });
+    btn.addEventListener("pointerdown", (e) => {
+      holding = true;
+      btn.setPointerCapture(e.pointerId);
+    });
     btn.addEventListener("pointerup", stop);
-    btn.addEventListener("pointerleave", stop);
+    btn.addEventListener("pointercancel", stop);
   }
 
   function startTtt(resolve) {
@@ -481,13 +514,13 @@
 
   function startTetris(resolve) {
     els.minigameTitle.textContent = "Pieza de tetris";
-    els.minigameHelp.textContent = "Encaja 5 piezas tocando la columna correcta.";
-    els.minigameBody.innerHTML = `<p class="muted" id="tet-score">0 / 5</p><div class="compass" id="tet-cols"></div>`;
+    els.minigameHelp.textContent = "Encaja 4 piezas tocando la columna correcta. Tienes tiempo de sobra.";
+    els.minigameBody.innerHTML = `<p class="muted" id="tet-score">0 / 4</p><div class="compass" id="tet-cols"></div>`;
     let score = 0;
     let needed = Math.floor(Math.random() * 4);
     const labels = ["I", "O", "T", "L"];
     const render = () => {
-      document.getElementById("tet-score").textContent = `${score} / 5 · busca la columna ${labels[needed]}`;
+      document.getElementById("tet-score").textContent = `${score} / 4 · busca la columna ${labels[needed]}`;
       document.getElementById("tet-cols").innerHTML = labels.map((label, i) => `<button class="choice" data-i="${i}">${label}</button>`).join("");
     };
     render();
@@ -495,13 +528,13 @@
       const btn = e.target.closest("button");
       if (!btn) return;
       if (Number(btn.dataset.i) === needed) score += 1;
-      if (score >= 5) return endMinigame(resolve, true);
+      if (score >= 4) return endMinigame(resolve, true);
       needed = Math.floor(Math.random() * 4);
       render();
     };
     setTimeout(() => {
       if (els.minigame.classList.contains("active")) endMinigame(resolve, score >= 3);
-    }, 12000);
+    }, 20000);
   }
 
   function renderBitacora() {
@@ -575,7 +608,7 @@
   }
 
   function onPointerDown(e) {
-    if (busy || els.bitacora.classList.contains("active") || els.minigame.classList.contains("active")) return;
+    if (busy || els.bitacora.classList.contains("active") || els.minigame.classList.contains("active") || els.dialog.classList.contains("active")) return;
     if (e.target.closest("button")) return;
     drag = { x: e.clientX, y: e.clientY, dx: 0, dy: 0 };
     els.card.setPointerCapture(e.pointerId);
@@ -663,6 +696,9 @@
     document.addEventListener("fullscreenchange", syncFullscreenUi);
     document.addEventListener("webkitfullscreenchange", syncFullscreenUi);
     document.getElementById("dialog-ok").onclick = closeDialog;
+    document.querySelectorAll(".hud .stat").forEach((btn) => {
+      btn.onclick = () => showStatInfo(btn.dataset.info);
+    });
     document.getElementById("btn-bitacora").onclick = openBitacora;
     document.getElementById("btn-close-bitacora").onclick = () => els.bitacora.classList.remove("active");
     document.getElementById("btn-music").onclick = async () => {
@@ -697,6 +733,7 @@
       }
       const map = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };
       if (!map[e.key] || !els.game.classList.contains("active")) return;
+      if (els.dialog.classList.contains("active") || els.bitacora.classList.contains("active") || els.minigame.classList.contains("active")) return;
       e.preventDefault();
       preview(map[e.key]);
       applyDecision(map[e.key]);

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=intro2" />
 </head>
 <body>
   <div id="app">
@@ -29,9 +29,15 @@
 
     <section id="game-screen" class="screen">
       <div class="hud">
-        <div class="stat karma"><span>Karma</span><strong id="stat-karma">100</strong></div>
-        <div class="stat clean"><span>Clean</span><strong id="stat-clean">0</strong></div>
-        <div class="stat ink"><span>INK</span><strong id="stat-ink">0</strong></div>
+        <button type="button" class="stat karma" data-info="karma" aria-label="Qué es el Karma">
+          <span>Karma</span><strong id="stat-karma">100</strong>
+        </button>
+        <button type="button" class="stat clean" data-info="clean" aria-label="Qué es Clean">
+          <span>Clean</span><strong id="stat-clean">0</strong>
+        </button>
+        <button type="button" class="stat ink" data-info="ink" aria-label="Qué es INK">
+          <span>INK</span><strong id="stat-ink">0</strong>
+        </button>
       </div>
 
       <div class="stage" id="stage">
@@ -45,7 +51,7 @@
             <div class="compass" id="compass"></div>
           </div>
         </article>
-        <div class="tutorial" id="tutorial">Desliza la carta o toca una dirección. Norte es esperanza, este es riesgo, oeste es cautela y sur es rechazo.</div>
+        <div class="tutorial" id="tutorial">Desliza la carta o toca una dirección. Norte es optimista, este es arriesgado, oeste es conservador y sur es pesimista.</div>
       </div>
 
       <footer class="footer">
@@ -93,8 +99,8 @@
   </div>
 
   <audio id="music" loop src="assets/audio/ink-theme.mp3"></audio>
-  <script src="js/story-gen.js"></script>
-  <script src="js/data.js"></script>
-  <script src="js/game.js"></script>
+  <script src="js/story-gen.js?v=intro2"></script>
+  <script src="js/data.js?v=intro2"></script>
+  <script src="js/game.js?v=intro2"></script>
 </body>
 </html>

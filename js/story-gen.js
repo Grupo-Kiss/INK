@@ -82,7 +82,7 @@ window.INK_GENERATOR = {
     "analizó su entorno y se dirigió a",
     "buscó inspiración en",
     "sintió una conexión poderosa y llegó al",
-    "se aventuró en, buscando conocimiento perdido",
+    "se aventuró en",
     "sintió el peligro acechando y se movió hacia",
     "examinó su entorno y se dirigió al",
     "sintió una extraña energía en",
@@ -187,7 +187,7 @@ window.INK_GENERATOR = {
   ],
   "middles": [
     "Sabía que no era un buen momento para",
-    "No había tiempo que perder. Comenzo a",
+    "No había tiempo que perder. Comenzó a",
     "Las débiles luces empezaron a parpadear y le recordó que debía",
     "El silencio era abrumador, así que decidió",
     "La oscuridad lo envolvía, y comprendió que tenía que",

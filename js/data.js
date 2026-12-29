@@ -196,6 +196,58 @@ window.INK_DATA = {
   ],
 
   nodes: {
+    "tutorial-welcome": {
+      speaker: "Guía",
+      title: "Cómo se juega",
+      text: "Bienvenido a INK. Cada carta es una decisión. Toca uno de los cuatro botones o desliza la carta hacia arriba, abajo, izquierda o derecha. En este primer tramo no hay prisa: cualquier camino te enseña el siguiente paso.",
+      image: "alley",
+      guide: true,
+      decisions: {
+        up: { text: "Probar Norte", next: "tutorial-compass", ink: 0, clean: 0, karma: 0, tone: "positive" },
+        left: { text: "Probar Oeste", next: "tutorial-compass", ink: 0, clean: 0, karma: 0, tone: "careful" },
+        right: { text: "Probar Este", next: "tutorial-compass", ink: 0, clean: 0, karma: 0, tone: "risky" },
+        down: { text: "Probar Sur", next: "tutorial-compass", ink: 0, clean: 0, karma: 0, tone: "negative" }
+      }
+    },
+    "tutorial-compass": {
+      speaker: "Guía",
+      title: "La brújula",
+      text: "Norte es optimista: avanzas con esperanza. Este es arriesgado: ganas más, pero puedes perder karma. Oeste es conservador: vas con cuidado. Sur es pesimista: rechazas, dudas o te retiras. Elige como quieras; aquí solo practicamos.",
+      image: "fog",
+      guide: true,
+      decisions: {
+        up: { text: "Seguir con esperanza", next: "tutorial-stats", ink: 0.1, clean: 2, karma: 0, tone: "positive" },
+        left: { text: "Mirar antes de avanzar", next: "tutorial-stats", ink: 0.1, clean: 2, karma: 0, tone: "careful" },
+        right: { text: "Probar el camino arriesgado", next: "tutorial-stats", ink: 0.1, clean: 2, karma: 0, tone: "risky" },
+        down: { text: "Dudar un momento", next: "tutorial-stats", ink: 0, clean: 1, karma: 0, tone: "negative" }
+      }
+    },
+    "tutorial-stats": {
+      speaker: "Guía",
+      title: "Los números de arriba",
+      text: "Arriba están Karma, Clean e INK. Toca cada uno para leer qué significa. Karma es tu vida. Clean sirve para limpiar tatuajes. INK es la tinta de las historias que recuperas. Cuando quieras, elige un camino para seguir.",
+      image: "moon",
+      guide: true,
+      decisions: {
+        up: { text: "Ya miré los números", next: "tutorial-story", ink: 0, clean: 2, karma: 0, tone: "positive" },
+        left: { text: "Seguir con calma", next: "tutorial-story", ink: 0, clean: 2, karma: 0, tone: "careful" },
+        right: { text: "Entrar ya a la historia", next: "tutorial-story", ink: 0, clean: 1, karma: 0, tone: "risky" },
+        down: { text: "Todavía estoy mirando", next: "tutorial-story", ink: 0, clean: 1, karma: 0, tone: "negative" }
+      }
+    },
+    "tutorial-story": {
+      speaker: "Guía",
+      title: "La historia de Thom",
+      text: "Ahora empieza el primer nivel. Thom camina por la ciudad, busca al sabio, entra a la cueva y llega al ritual del primer tatuaje. Si el karma llega a 0, reencarnas y conservas Clean, INK y la bitácora. La bitácora está abajo, junto a la música y la pantalla completa.",
+      image: "thomBack",
+      guide: true,
+      decisions: {
+        up: { text: "Empezar la historia", next: "intro-city", ink: 0.1, clean: 4, karma: 0, tone: "positive" },
+        left: { text: "Entrar con cuidado", next: "intro-city", ink: 0.1, clean: 4, karma: 0, tone: "careful" },
+        right: { text: "Entrar sin esperar", next: "intro-city", ink: 0.1, clean: 3, karma: 0, tone: "risky" },
+        down: { text: "Entrar aunque dude", next: "intro-city", ink: 0, clean: 2, karma: 0, tone: "negative" }
+      }
+    },
     "intro-city": {
       speaker: "La ciudad",
       title: "El lienzo de sombras",
@@ -407,10 +459,10 @@ window.INK_DATA = {
       text: "En un rincón del mercado, un guerrero robusto te mide. “La batalla es dura, pero con aliados podemos enfrentar cualquier sombra. ¿Te unirás a mí?”",
       image: "warrior",
       decisions: {
-        up: { text: "No. Prefiero seguir explorando", next: "warrior-explore", ink: 0.5, clean: 20, karma: -1, tone: "positive" },
+        up: { text: "Sí. Quiero unirme a la batalla", next: "warrior-join", ink: 0.5, clean: 24, karma: -1, tone: "positive" },
         left: { text: "Sí, pero necesito negociar mis servicios", next: "warrior-barter", ink: 0.2, clean: 16, karma: -1, tone: "careful" },
-        right: { text: "Sí, pero solo hasta limpiar mi primer tatuaje", next: "warrior-until", ink: 0.5, clean: 24, karma: -2, tone: "risky" },
-        down: { text: "Sí. Qué alegría poder unirme", next: "warrior-join", ink: 0.8, clean: 30, karma: -2, tone: "negative" }
+        right: { text: "Sí, pero solo hasta limpiar mi primer tatuaje", next: "warrior-until", ink: 0.5, clean: 20, karma: -2, tone: "risky" },
+        down: { text: "No. Prefiero seguir explorando", next: "warrior-explore", ink: 0.1, clean: 8, karma: -2, tone: "negative" }
       }
     },
     "warrior-explore": {
@@ -635,7 +687,7 @@ window.INK_DATA = {
       "Rechazar la invitación",
       "Dar media vuelta",
       "Fingir que no oí nada",
-      "Cerrar el trato",
+      "Retirarme sin decidir",
       "Dejar que otro decida"
     ]
   }
