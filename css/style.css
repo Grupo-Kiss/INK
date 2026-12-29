@@ -367,7 +367,7 @@ button, .choice, .icon-btn {
   z-index: 20;
   display: none;
   flex-direction: column;
-  background: rgba(5, 7, 12, 0.94);
+  background: #07090f;
   padding: calc(16px + var(--safe-top)) 16px calc(16px + var(--safe-bottom));
 }
 
@@ -467,7 +467,7 @@ button, .choice, .icon-btn {
   display: none;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.72);
+  background: rgba(0, 0, 0, 0.88);
   padding: 24px;
 }
 

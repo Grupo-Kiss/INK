@@ -58,6 +58,7 @@
     personality: { up: 0, left: 0, right: 0, down: 0 },
     seenEncounters: [],
     pendingTattoo: null,
+    ritualDelay: 0,
     musicOn: false,
     tutorialHidden: false
   });
@@ -139,7 +140,7 @@
   }
 
   function makeCityCard() {
-    if (state.clean >= nextTattooCost() && state.skin > 0 && !state.pendingTattoo) {
+    if (state.ritualDelay <= 0 && state.clean >= nextTattooCost() && state.skin > 0 && !state.pendingTattoo) {
       state.pendingTattoo = nextLockedTattoo();
     }
     if (state.pendingTattoo) {
@@ -210,8 +211,22 @@
     return currentCard;
   }
 
+  function applyCardArrival(card) {
+    if (card.flags) Object.assign(state.flags, card.flags);
+    if (card.rewardTattoo && !state.tattoos.some((tattoo) => tattoo.id === card.rewardTattoo)) {
+      grantTattoo(card.rewardTattoo);
+      state.skin = Math.max(0, state.skin - 1);
+    }
+    if (card.flags?.tutorialDone) {
+      state.ritualDelay = Math.max(state.ritualDelay || 0, 5);
+    }
+    save();
+    updateHud();
+  }
+
   function renderCard() {
     const card = resolveCard();
+    applyCardArrival(card);
     els.art.style.backgroundImage = `url("${INK_DATA.images[card.image] || INK_DATA.images.fog}")`;
     els.speaker.textContent = card.speaker;
     els.titleText.textContent = card.title;
@@ -280,15 +295,20 @@
     state.personality[dir] += 1;
     gainXp(8 + Math.round((decision.ink || 0) * 10));
 
-    if (currentCard.flags) Object.assign(state.flags, currentCard.flags);
-    if (currentCard.rewardTattoo) grantTattoo(currentCard.rewardTattoo);
     if (decision.removeTattoo) {
       grantTattoo(decision.removeTattoo, decision.sold);
       state.pendingTattoo = null;
+      state.ritualDelay = 0;
       state.skin = Math.max(0, state.skin - 1);
     }
-    if (decision.skipTattoo) state.pendingTattoo = null;
+    if (decision.skipTattoo) {
+      state.pendingTattoo = null;
+      state.ritualDelay = 8;
+    }
     if (decision.next === "CITY") state.mode = "city";
+    if (state.mode === "city" && !decision.skipTattoo && !decision.removeTattoo && state.ritualDelay > 0) {
+      state.ritualDelay -= 1;
+    }
 
     state.log.unshift({
       title: currentCard.title,
@@ -333,6 +353,8 @@
     state.mode = "city";
     state.nodeId = "CITY";
     state.seenEncounters = [];
+    state.pendingTattoo = null;
+    state.ritualDelay = 3;
     gainXp(25);
     save();
     await showDialog(
