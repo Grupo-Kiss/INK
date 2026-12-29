@@ -335,6 +335,11 @@ button, .choice, .icon-btn {
   gap: 6px;
 }
 
+.icon-btn.active {
+  background: rgba(0, 247, 255, 0.16);
+  box-shadow: 0 0 14px rgba(0, 247, 255, 0.35);
+}
+
 .icon-btn {
   width: 40px;
   height: 40px;
@@ -564,4 +569,31 @@ button, .choice, .icon-btn {
     border: 1px solid rgba(0, 247, 255, 0.15);
     border-radius: 24px;
   }
+}
+
+body.immersive,
+:fullscreen,
+:-webkit-full-screen {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  background-color: #000;
+}
+
+body.immersive #app,
+:fullscreen #app,
+:-webkit-full-screen #app {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body.immersive #title-screen,
+:fullscreen #title-screen,
+:-webkit-full-screen #title-screen {
+  padding-left: max(22px, calc((100vw - 480px) / 2));
+  padding-right: max(22px, calc((100vw - 480px) / 2));
 }

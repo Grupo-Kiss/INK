@@ -17,6 +17,7 @@ Repositorio: [Grupo-Kiss/INK](https://github.com/Grupo-Kiss/INK)
 - Oeste: decisión conservadora
 - Sur: decisión pesimista
 - Bitácora: tatuajes removidos, historial y market
+- Pantalla completa: botón en el título, icono en la partida o tecla F
 
 ## Historia
 

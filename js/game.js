@@ -39,7 +39,11 @@
     dialogTitle: document.getElementById("dialog-title"),
     dialogText: document.getElementById("dialog-text"),
     music: document.getElementById("music"),
-    continueBtn: document.getElementById("btn-continue")
+    continueBtn: document.getElementById("btn-continue"),
+    fullscreenButtons: [
+      document.getElementById("btn-fullscreen"),
+      document.getElementById("btn-fullscreen-title")
+    ]
   };
 
   const defaultState = () => ({
@@ -599,15 +603,65 @@
     if (far && dir) applyDecision(dir);
   }
 
+  function fullscreenElement() {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+  }
+
+  function isImmersive() {
+    return Boolean(fullscreenElement()) || document.body.classList.contains("immersive");
+  }
+
+  function syncFullscreenUi() {
+    const active = isImmersive();
+    els.fullscreenButtons.forEach((btn) => {
+      if (!btn) return;
+      btn.classList.toggle("active", active);
+      if (btn.id === "btn-fullscreen") {
+        btn.textContent = active ? "🡼" : "⛶";
+        btn.title = active ? "Salir de pantalla completa" : "Pantalla completa";
+        btn.setAttribute("aria-label", btn.title);
+      } else {
+        btn.textContent = active ? "Salir de pantalla completa" : "Pantalla completa";
+      }
+    });
+  }
+
+  async function toggleFullscreen() {
+    try {
+      if (fullscreenElement()) {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exit) await exit.call(document);
+      } else if (document.body.classList.contains("immersive")) {
+        document.body.classList.remove("immersive");
+      } else {
+        const root = document.documentElement;
+        const request = root.requestFullscreen || root.webkitRequestFullscreen;
+        if (request) {
+          await request.call(root);
+        } else {
+          document.body.classList.add("immersive");
+        }
+      }
+    } catch {
+      document.body.classList.toggle("immersive", !document.body.classList.contains("immersive"));
+    }
+    syncFullscreenUi();
+  }
+
   function bind() {
     document.getElementById("btn-new").onclick = () => startGame(true);
     document.getElementById("btn-continue").onclick = () => startGame(false);
     document.getElementById("btn-howto").onclick = () => {
       showDialog(
         "Cómo se juega",
-        "Desliza la carta o toca una dirección. Norte es optimista, este es arriesgado, oeste es conservador y sur es pesimista. El karma es tu vida: si llega a 0, reencarnas y conservas Clean, INK y la bitácora."
+        "Desliza la carta o toca una dirección. Norte es optimista, este es arriesgado, oeste es conservador y sur es pesimista. El karma es tu vida: si llega a 0, reencarnas y conservas Clean, INK y la bitácora. Usa Pantalla completa o la tecla F para jugar a pantalla completa."
       );
     };
+    els.fullscreenButtons.forEach((btn) => {
+      if (btn) btn.onclick = () => toggleFullscreen();
+    });
+    document.addEventListener("fullscreenchange", syncFullscreenUi);
+    document.addEventListener("webkitfullscreenchange", syncFullscreenUi);
     document.getElementById("dialog-ok").onclick = closeDialog;
     document.getElementById("btn-bitacora").onclick = openBitacora;
     document.getElementById("btn-close-bitacora").onclick = () => els.bitacora.classList.remove("active");
@@ -636,6 +690,11 @@
     els.card.addEventListener("pointerup", onPointerUp);
     els.card.addEventListener("pointercancel", onPointerUp);
     window.addEventListener("keydown", (e) => {
+      if (e.key === "f" || e.key === "F") {
+        e.preventDefault();
+        toggleFullscreen();
+        return;
+      }
       const map = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };
       if (!map[e.key] || !els.game.classList.contains("active")) return;
       e.preventDefault();
@@ -647,6 +706,7 @@
   function init() {
     bind();
     els.continueBtn.disabled = !load();
+    syncFullscreenUi();
   }
 
   init();
