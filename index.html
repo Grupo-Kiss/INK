@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=intro2" />
+  <link rel="stylesheet" href="css/style.css?v=bit1c" />
 </head>
 <body>
   <div id="app">
@@ -22,6 +22,7 @@
       <div class="stack">
         <button class="btn primary" id="btn-new">Nueva historia</button>
         <button class="btn" id="btn-continue" disabled>Continuar</button>
+        <button class="btn" id="btn-bitacora-title" disabled>Bitácora</button>
         <button class="btn ghost" id="btn-howto">Cómo se juega</button>
         <button class="btn ghost" id="btn-fullscreen-title">Pantalla completa</button>
       </div>
@@ -63,14 +64,17 @@
         <div class="footer-actions">
           <button class="icon-btn" id="btn-fullscreen" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>
           <button class="icon-btn" id="btn-music" title="Música">♪</button>
-          <button class="icon-btn" id="btn-bitacora" title="Bitácora">☰</button>
+          <button class="bitacora-btn" id="btn-bitacora" title="Bitácora" aria-label="Abrir bitácora">Bitácora</button>
         </div>
       </footer>
     </section>
 
     <aside class="panel" id="bitacora-panel">
       <header>
-        <h2>Bitácora</h2>
+        <div>
+          <h2>Bitácora</h2>
+          <p class="panel-sub" id="bitacora-sub">Historias, decisiones y market</p>
+        </div>
         <button class="btn ghost" id="btn-close-bitacora">Cerrar</button>
       </header>
       <div class="tabs">
@@ -79,6 +83,7 @@
         <button class="tab" data-tab="market">Market</button>
       </div>
       <div class="panel-body" id="bitacora-body"></div>
+      <div class="tattoo-detail" id="tattoo-detail" hidden></div>
     </aside>
 
     <section class="minigame" id="minigame">
@@ -99,8 +104,8 @@
   </div>
 
   <audio id="music" loop src="assets/audio/ink-theme.mp3"></audio>
-  <script src="js/story-gen.js?v=intro2"></script>
-  <script src="js/data.js?v=intro2"></script>
-  <script src="js/game.js?v=intro2"></script>
+  <script src="js/story-gen.js?v=bit1c"></script>
+  <script src="js/data.js?v=bit1c"></script>
+  <script src="js/game.js?v=bit1c"></script>
 </body>
 </html>

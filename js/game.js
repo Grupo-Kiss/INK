@@ -3,13 +3,20 @@
   const DIRS = ["up", "left", "right", "down"];
   const DIR_LABEL = { up: "Norte", left: "Oeste", right: "Este", down: "Sur" };
   const DIR_ARROW = { up: "↑", left: "←", right: "→", down: "↓" };
+  const DIR_MEANING = { up: "optimista", left: "conservador", right: "arriesgado", down: "pesimista" };
   const TONE_COLOR = {
     positive: "#50ffa0",
     careful: "#ffb446",
     risky: "#ff505a",
     negative: "#50aaff"
   };
-  const CITY_IMAGES = ["alley", "rain", "dusk", "canal", "moon", "fog", "thomBack", "thomProfile", "scout", "warrior"];
+  const CITY_IMAGES = [
+    "alley", "rain", "dusk", "canal", "moon", "fog",
+    "thomBack", "thomProfile", "scout", "warrior",
+    "neonAlley", "tunnels", "factory", "rooftop", "temple", "station",
+    "studio", "bridge", "graffiti", "window", "cloak", "sagePlaza",
+    "mapTattoo", "cave", "plaza", "ritualAltar"
+  ];
 
   const els = {
     title: document.getElementById("title-screen"),
@@ -31,6 +38,8 @@
     xp: document.getElementById("stat-xp"),
     bitacora: document.getElementById("bitacora-panel"),
     bitacoraBody: document.getElementById("bitacora-body"),
+    bitacoraSub: document.getElementById("bitacora-sub"),
+    tattooDetail: document.getElementById("tattoo-detail"),
     minigame: document.getElementById("minigame"),
     minigameTitle: document.getElementById("minigame-title"),
     minigameHelp: document.getElementById("minigame-help"),
@@ -40,6 +49,7 @@
     dialogText: document.getElementById("dialog-text"),
     music: document.getElementById("music"),
     continueBtn: document.getElementById("btn-continue"),
+    bitacoraTitle: document.getElementById("btn-bitacora-title"),
     fullscreenButtons: [
       document.getElementById("btn-fullscreen"),
       document.getElementById("btn-fullscreen-title")
@@ -64,7 +74,8 @@
     pendingTattoo: null,
     ritualDelay: 0,
     musicOn: false,
-    tutorialHidden: false
+    tutorialHidden: false,
+    lastCityImage: null
   });
 
   let state = defaultState();
@@ -72,15 +83,29 @@
   let drag = null;
   let busy = false;
   let bitacoraTab = "tattoos";
+  let tattooFilter = "all";
   let dialogQueue = [];
 
   const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  function pickCityImage() {
+    const pool = CITY_IMAGES.filter((key) => key !== state.lastCityImage);
+    const image = pick(pool.length ? pool : CITY_IMAGES);
+    state.lastCityImage = image;
+    return image;
+  }
   const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
   const tattooById = (id) => INK_DATA.tattoos.find((t) => t.id === id);
+
+  function syncSaveButtons() {
+    const hasSave = Boolean(load());
+    els.continueBtn.disabled = !hasSave;
+    if (els.bitacoraTitle) els.bitacoraTitle.disabled = !hasSave;
+  }
 
   function save() {
     localStorage.setItem(SAVE_KEY, JSON.stringify(state));
     els.continueBtn.disabled = false;
+    if (els.bitacoraTitle) els.bitacoraTitle.disabled = false;
   }
 
   function load() {
@@ -145,9 +170,93 @@
     if (resolve) resolve();
   }
 
-  function generateStoryText() {
+  function cleanFragment(text) {
+    return String(text || "").replace(/\s+/g, " ").trim();
+  }
+
+  function stripEndPunct(text) {
+    return cleanFragment(text).replace(/[.!?…]+$/g, "").trim();
+  }
+
+  function capitalize(text) {
+    const value = cleanFragment(text);
+    return value ? value.charAt(0).toUpperCase() + value.slice(1) : "";
+  }
+
+  function ensureSentence(text) {
+    const value = capitalize(stripEndPunct(text));
+    return value ? `${value}.` : "";
+  }
+
+  function needsAction(text) {
+    return /\b(a|al|para|por|que|debía|debia|decidió|decidio|decid[ií]a|comenzó|comen[zc]o|empezó|empezo|impulsó|impulso|hora de|momento de|tiempo de|pensar en|obligado a|tentado a|propicio para|esencial|evitar|dejar de)$/i.test(stripEndPunct(text));
+  }
+
+  function needsPlace(text) {
+    return /\b(en|hacia)$/i.test(stripEndPunct(text));
+  }
+
+  function needsTopic(text) {
+    return /\b(sobre|dudar de|pensar sobre|reflexionar sobre)$/i.test(stripEndPunct(text));
+  }
+
+  function isFeminine(character) {
+    return /\b(Tatuada|Dañada|Marcada|La |la )\b/.test(character)
+      || /^(Rita|Sofia|Luna|Tessa|Zara|Elena|Maya|Clara|Raven|Vera|Dahlia|Ivy|Nora|Laura|Penelope|Martha|Miriam|Moria)\b/.test(character);
+  }
+
+  function polishSpanish(text, feminine) {
+    let value = cleanFragment(text)
+      .replace(/\ba el\b/gi, "al")
+      .replace(/\bde el\b/gi, "del");
+    if (feminine) {
+      value = value
+        .replace(/atraído/g, "atraída")
+        .replace(/perdido/g, "perdida")
+        .replace(/cansado/g, "cansada")
+        .replace(/observado/g, "observada")
+        .replace(/aliviado/g, "aliviada")
+        .replace(/lo llevó/g, "la llevó")
+        .replace(/lo llevaron/g, "la llevaron")
+        .replace(/lo distrajo/g, "la distrajo")
+        .replace(/lo hizo/g, "la hizo")
+        .replace(/lo rodeaba/g, "la rodeaba")
+        .replace(/lo envolvía/g, "la envolvía")
+        .replace(/lo impulsó/g, "la impulsó")
+        .replace(/lo invadió/g, "la invadió")
+        .replace(/lo llenó/g, "la llenó")
+        .replace(/en él/g, "en ella")
+        .replace(/de él/g, "de ella");
+    }
+    return value;
+  }
+
+  function generateStory() {
     const g = window.INK_GENERATOR;
-    return `${pick(g.characters)} ${pick(g.starts)} ${pick(g.places)} ${pick(g.middles)} ${pick(g.actions)} ${pick(g.ends)}`;
+    const character = cleanFragment(pick(g.characters));
+    const start = cleanFragment(pick(g.starts));
+    const place = cleanFragment(pick(g.places));
+    const middle = cleanFragment(pick(g.middles));
+    const action = stripEndPunct(pick(g.actions));
+    const end = cleanFragment(pick(g.ends));
+    const feminine = isFeminine(character);
+
+    const opening = ensureSentence(polishSpanish(`${character} ${start} ${place}`, feminine));
+    let development;
+    if (needsPlace(middle)) {
+      development = ensureSentence(polishSpanish(`${stripEndPunct(middle)} ${place}`, feminine));
+    } else if (needsTopic(middle)) {
+      development = ensureSentence(polishSpanish(`${stripEndPunct(middle)} lo ocurrido`, feminine));
+    } else if (needsAction(middle)) {
+      development = ensureSentence(polishSpanish(`${stripEndPunct(middle)} ${action}`, feminine));
+    } else {
+      development = ensureSentence(polishSpanish(middle, feminine));
+    }
+
+    return {
+      place,
+      text: [opening, development, ensureSentence(end)].filter(Boolean).join(" ")
+    };
   }
 
   function cityDecision(dir) {
@@ -198,13 +307,13 @@
       };
     }
 
-    const story = generateStoryText();
+    const story = generateStory();
     return {
       id: "generated",
       speaker: "La ciudad",
-      title: "Una encrucijada",
-      text: story,
-      image: pick(CITY_IMAGES),
+      title: capitalize(story.place),
+      text: story.text,
+      image: pickCityImage(),
       decisions: {
         up: cityDecision("up"),
         left: cityDecision("left"),
@@ -225,7 +334,26 @@
     return (available[0] || INK_DATA.tattoos[0]).id;
   }
 
+  function pendingStoryChapter() {
+    if (state.flags.firstTattoo && !state.flags.chapter2Done) return "ch2";
+    if (state.flags.chapter2Done && !state.flags.chapter3Done) return "ch3";
+    if (state.flags.chapter3Done && !state.flags.chapter4Done) return "ch4";
+    if (state.flags.chapter4Done && !state.flags.chapter5Done) return "ch5";
+    return null;
+  }
+
   function resolveCard() {
+    const chapter = pendingStoryChapter();
+    if (chapter) {
+      const nodeId = String(state.nodeId || "");
+      const onChapter = nodeId.startsWith(`${chapter}-`);
+      const finishingPrev = (chapter === "ch2" && nodeId === "ritual-clean")
+        || (chapter === "ch3" && nodeId === "ch2-end")
+        || (chapter === "ch4" && nodeId === "ch3-end")
+        || (chapter === "ch5" && nodeId === "ch4-end");
+      state.mode = "story";
+      if (!onChapter && !finishingPrev) state.nodeId = `${chapter}-start`;
+    }
     if (state.mode === "city" || state.nodeId === "CITY") {
       state.mode = "city";
       state.nodeId = "CITY";
@@ -308,10 +436,10 @@
       if (!won) {
         state.karma -= 6;
         state.clean += 4;
-        await showDialog("El miedo resiste", "El desafío no salió limpio. Pierdes karma, pero la cueva te deja pasar con una cicatriz nueva.");
+        await showDialog("El desafío resiste", "No salió limpio. Pierdes karma, pero el camino sigue abierto.");
       } else {
         state.clean += 100;
-        await showDialog("Desafío superado", "El miedo cede. Ganas 100 puntos Clean y un artefacto para el ritual.");
+        await showDialog("Desafío superado", "El miedo cede. Ganas 100 puntos Clean.");
       }
     }
 
@@ -338,8 +466,12 @@
 
     state.log.unshift({
       title: currentCard.title,
+      speaker: currentCard.speaker,
       choice: decision.text,
       dir,
+      karma: decision.karma || 0,
+      clean: decision.clean || 0,
+      ink: decision.ink || 0,
       at: Date.now()
     });
     state.log = state.log.slice(0, 80);
@@ -376,11 +508,17 @@
   async function reincarnate() {
     state.reborns += 1;
     state.karma = 100;
-    state.mode = "city";
-    state.nodeId = "CITY";
     state.seenEncounters = [];
     state.pendingTattoo = null;
     state.ritualDelay = 3;
+    const chapter = pendingStoryChapter();
+    if (chapter) {
+      state.mode = "story";
+      state.nodeId = `${chapter}-start`;
+    } else {
+      state.mode = "city";
+      state.nodeId = "CITY";
+    }
     gainXp(25);
     save();
     await showDialog(
@@ -537,45 +675,209 @@
     }, 20000);
   }
 
-  function renderBitacora() {
-    const body = els.bitacoraBody;
-    if (bitacoraTab === "tattoos") {
-      const skinLeft = state.skin;
-      body.innerHTML = `
+  function ownedTattoo(id) {
+    return state.tattoos.find((tattoo) => tattoo.id === id);
+  }
+
+  function collectionStats() {
+    const total = INK_DATA.tattoos.length;
+    const owned = state.tattoos.length;
+    const sold = state.tattoos.filter((tattoo) => tattoo.status === "vendido").length;
+    const kept = owned - sold;
+    const ink = state.tattoos.reduce((sum, tattoo) => sum + (tattoo.ink || 0), 0);
+    const market = state.tattoos.reduce((sum, tattoo) => sum + (tattoo.market || 0), 0);
+    return { total, owned, sold, kept, ink, market };
+  }
+
+  function syncBitacoraChrome() {
+    const stats = collectionStats();
+    if (els.bitacoraSub) {
+      els.bitacoraSub.textContent = `${stats.owned}/${stats.total} historias · ${state.skin} ecos en la piel`;
+    }
+    document.querySelectorAll(".tab").forEach((tab) => {
+      if (tab.dataset.tab === "tattoos") tab.textContent = `Tatuajes ${stats.owned}/${stats.total}`;
+      if (tab.dataset.tab === "log") tab.textContent = `Decisiones ${state.log.length}`;
+      if (tab.dataset.tab === "market") tab.textContent = "Market";
+    });
+  }
+
+  function closeTattooDetail() {
+    if (!els.tattooDetail) return;
+    els.tattooDetail.hidden = true;
+    els.tattooDetail.classList.remove("active");
+    els.tattooDetail.innerHTML = "";
+  }
+
+  function openTattooDetail(id, locked) {
+    const catalog = tattooById(id);
+    if (!catalog || !els.tattooDetail) return;
+    const owned = ownedTattoo(id);
+    els.tattooDetail.hidden = false;
+    els.tattooDetail.classList.add("active");
+    if (locked || !owned) {
+      els.tattooDetail.innerHTML = `
+        <button class="btn ghost detail-back" id="btn-close-detail">Volver</button>
+        <p class="detail-kicker">Historia sellada</p>
+        <h3>Aún no recuperaste esta marca</h3>
+        <p class="muted">${catalog.category} · ${catalog.rarity} · ${catalog.size}</p>
+        <p>Cuando limpies este tatuaje, su historia va a vivir acá. Mientras tanto, solo se ve el rastro.</p>
+        <div class="detail-stats">
+          <span>INK ?</span>
+          <span>Market ?</span>
+          <span>Clean ${catalog.clean}</span>
+        </div>`;
+    } else {
+      els.tattooDetail.innerHTML = `
+        <button class="btn ghost detail-back" id="btn-close-detail">Volver</button>
+        <p class="detail-kicker">${owned.status === "vendido" ? "Vendido a un Marcaris" : "Removido y guardado"}</p>
+        <h3>${owned.name}</h3>
+        <p class="muted">${owned.category} · ${owned.rarity} · ${owned.size}</p>
+        <p class="detail-story">${owned.story}</p>
+        <div class="detail-stats">
+          <span>INK ${owned.ink}</span>
+          <span>Market ${owned.market}</span>
+          <span>Clean ${owned.clean}</span>
+        </div>
+        <p class="muted">Recuperado el ${owned.acquiredAt}</p>`;
+    }
+    const back = document.getElementById("btn-close-detail");
+    if (back) back.onclick = closeTattooDetail;
+  }
+
+  function tattooTile(catalog) {
+    const owned = ownedTattoo(catalog.id);
+    if (!owned) {
+      return `<button type="button" class="tattoo-tile locked" data-tattoo="${catalog.id}" data-locked="1">
+        <span class="tile-mark">?</span>
+        <strong>Historia sellada</strong>
+        <small>${catalog.category} · ${catalog.rarity}</small>
+      </button>`;
+    }
+    return `<button type="button" class="tattoo-tile ${owned.status === "vendido" ? "sold" : "kept"}" data-tattoo="${catalog.id}">
+      <span class="tile-mark">${owned.status === "vendido" ? "◇" : "✦"}</span>
+      <strong>${owned.name}</strong>
+      <small>${owned.category} · ${owned.rarity}</small>
+      <em>${owned.status}</em>
+    </button>`;
+  }
+
+  function renderTattooCollection() {
+    const stats = collectionStats();
+    const filters = [
+      { id: "all", label: "Todas" },
+      { id: "kept", label: `Guardadas ${stats.kept}` },
+      { id: "sold", label: `Vendidas ${stats.sold}` },
+      { id: "locked", label: `Selladas ${stats.total - stats.owned}` }
+    ];
+    const items = INK_DATA.tattoos.filter((catalog) => {
+      const owned = ownedTattoo(catalog.id);
+      if (tattooFilter === "kept") return owned && owned.status !== "vendido";
+      if (tattooFilter === "sold") return owned && owned.status === "vendido";
+      if (tattooFilter === "locked") return !owned;
+      return true;
+    });
+    els.bitacoraBody.innerHTML = `
+      <article class="collection-hero">
         <div class="body-map">
-          <div class="skin"><div class="ink-layer" style="opacity:${clamp(skinLeft / 16, 0.12, 1)}"></div></div>
+          <div class="skin"><div class="ink-layer" style="opacity:${clamp(state.skin / 16, 0.12, 1)}"></div></div>
           <div>
-            <strong>Piel marcada</strong>
-            <p class="muted">${skinLeft} ecos siguen en el cuerpo. ${state.tattoos.length} historias viven en la bitácora.</p>
+            <strong>Colección de ecos</strong>
+            <p class="muted">${stats.owned} de ${stats.total} historias recuperadas. ${state.skin} marcas siguen en el cuerpo.</p>
+            <div class="collect-bar"><i style="width:${Math.round((stats.owned / stats.total) * 100)}%"></i></div>
           </div>
         </div>
-        <div class="tattoo-grid">
-          ${state.tattoos.length ? state.tattoos.map((t) => `
-            <article class="tattoo-card">
-              <h3>${t.name}</h3>
-              <p class="muted">${t.category} · ${t.rarity} · ${t.status}</p>
-              <p>${t.story}</p>
-              <p class="muted">INK ${t.ink} · Market ${t.market} · ${t.acquiredAt}</p>
-            </article>
-          `).join("") : `<p class="muted">Todavía no removiste ningún tatuaje. Completa el ritual del primer nivel.</p>`}
-        </div>`;
+        <div class="collect-meta">
+          <span><b>${stats.ink}</b> INK reunido</span>
+          <span><b>${stats.market}</b> valor market</span>
+        </div>
+      </article>
+      <div class="filter-row">
+        ${filters.map((filter) => `<button type="button" class="filter-chip ${tattooFilter === filter.id ? "active" : ""}" data-filter="${filter.id}">${filter.label}</button>`).join("")}
+      </div>
+      ${stats.owned ? "" : `<p class="muted empty-note">Todavía no removiste ningún tatuaje. Completa el ritual del primer nivel para abrir la primera historia.</p>`}
+      ${items.length ? `<div class="tattoo-grid">${items.map(tattooTile).join("")}</div>` : `<p class="muted empty-note">No hay tatuajes en este filtro.</p>`}`;
+    els.bitacoraBody.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.onclick = () => {
+        tattooFilter = btn.dataset.filter;
+        renderBitacora();
+      };
+    });
+    els.bitacoraBody.querySelectorAll("[data-tattoo]").forEach((btn) => {
+      btn.onclick = () => openTattooDetail(btn.dataset.tattoo, btn.dataset.locked === "1");
+    });
+  }
+
+  function renderBitacora() {
+    const body = els.bitacoraBody;
+    closeTattooDetail();
+    syncBitacoraChrome();
+    if (bitacoraTab === "tattoos") {
+      renderTattooCollection();
     } else if (bitacoraTab === "log") {
-      body.innerHTML = state.log.length
-        ? state.log.map((item) => `<article class="log-item"><strong>${item.title}</strong><p>${DIR_ARROW[item.dir]} ${item.choice}</p></article>`).join("")
-        : `<p class="muted">Aún no hay decisiones registradas.</p>`;
+      const counts = DIRS.map((dir) => ({ dir, n: state.personality[dir] || 0 }));
+      const total = counts.reduce((sum, item) => sum + item.n, 0);
+      const top = [...counts].sort((a, b) => b.n - a.n)[0];
+      const bias = total && top.n
+        ? `Tu camino más usado es ${DIR_LABEL[top.dir]} (${DIR_MEANING[top.dir]}): ${top.n} de ${total} decisiones.`
+        : "Todavía no hay un camino dominante.";
+      const summary = `
+        <article class="log-summary">
+          <strong>Para qué sirve</strong>
+          <p>Aquí queda cada elección: la carta, la dirección y lo que hiciste. Sirve para recordar tu historia, ver si te inclinas al optimismo, el riesgo, la cautela o la duda, y entender por qué cambió el karma.</p>
+          <p class="muted">${bias}</p>
+          <div class="log-counts">
+            ${counts.map((item) => `<span>${DIR_ARROW[item.dir]} ${DIR_LABEL[item.dir]} <strong>${item.n}</strong></span>`).join("")}
+          </div>
+        </article>`;
+      body.innerHTML = summary + (state.log.length
+        ? state.log.map((item) => {
+          const when = item.at ? new Date(item.at).toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short" }) : "";
+          const deltas = [
+            item.karma ? `Karma ${item.karma > 0 ? "+" : ""}${item.karma}` : "",
+            item.clean ? `Clean ${item.clean > 0 ? "+" : ""}${item.clean}` : "",
+            item.ink ? `INK ${item.ink > 0 ? "+" : ""}${item.ink}` : ""
+          ].filter(Boolean).join(" · ");
+          return `<article class="log-item">
+            <strong>${item.title}</strong>
+            ${item.speaker ? `<p class="muted">${item.speaker}</p>` : ""}
+            <p>${DIR_ARROW[item.dir] || ""} ${DIR_LABEL[item.dir] || ""} · ${DIR_MEANING[item.dir] || ""}</p>
+            <p>${item.choice}</p>
+            ${deltas ? `<p class="muted">${deltas}</p>` : ""}
+            ${when ? `<p class="muted">${when}</p>` : ""}
+          </article>`;
+        }).join("")
+        : `<p class="muted">Aún no hay decisiones registradas. Cada carta que elijas aparece aquí.</p>`);
     } else {
+      const stats = collectionStats();
       const canBuy = state.ink >= 8;
+      const tradeHint = !state.flags.market
+        ? "El market se abre al terminar el primer ritual."
+        : canBuy
+          ? `Tienes ${Number(state.ink.toFixed(1))} INK. El cambio está disponible.`
+          : `Tienes ${Number(state.ink.toFixed(1))} INK. Hacen falta 8 para intercambiar.`;
       body.innerHTML = `
         <article class="market-item">
           <h3>Cambiar INK por Clean</h3>
           <p class="muted">Los Marcaris cambian 8 INK por 120 puntos Clean.</p>
+          <p class="muted">${tradeHint}</p>
           <button class="btn" id="btn-trade" ${canBuy && state.flags.market ? "" : "disabled"}>Intercambiar</button>
         </article>
         <article class="market-item">
-          <h3>Colección</h3>
+          <h3>Valor de la colección</h3>
           <p class="muted">${state.flags.market ? "El market está abierto." : "El market se abre al terminar el primer ritual."}</p>
-          <p>Valor estimado: ${state.tattoos.reduce((n, t) => n + t.market, 0)} créditos de historia.</p>
-        </article>`;
+          <p><b>${stats.market}</b> créditos de historia · ${stats.owned} piezas</p>
+        </article>
+        ${state.tattoos.length ? `<div class="market-list">${state.tattoos.map((tattoo) => `
+          <button type="button" class="market-row" data-tattoo="${tattoo.id}">
+            <span>
+              <strong>${tattoo.name}</strong>
+              <small>${tattoo.status} · ${tattoo.category}</small>
+            </span>
+            <b>${tattoo.market}</b>
+          </button>`).join("")}</div>` : `<p class="muted empty-note">Cuando recuperes un tatuaje, vas a poder ver su valor acá.</p>`}`;
+      body.querySelectorAll("[data-tattoo]").forEach((btn) => {
+        btn.onclick = () => openTattooDetail(btn.dataset.tattoo, false);
+      });
       const trade = document.getElementById("btn-trade");
       if (trade) {
         trade.onclick = () => {
@@ -591,8 +893,18 @@
   }
 
   function openBitacora() {
+    if (!els.game.classList.contains("active")) {
+      const saved = load();
+      if (!saved) return;
+      state = saved;
+    }
     els.bitacora.classList.add("active");
     renderBitacora();
+  }
+
+  function closeBitacora() {
+    closeTattooDetail();
+    els.bitacora.classList.remove("active");
   }
 
   function startGame(fresh) {
@@ -687,7 +999,7 @@
     document.getElementById("btn-howto").onclick = () => {
       showDialog(
         "Cómo se juega",
-        "Desliza la carta o toca una dirección. Norte es optimista, este es arriesgado, oeste es conservador y sur es pesimista. El karma es tu vida: si llega a 0, reencarnas y conservas Clean, INK y la bitácora. Usa Pantalla completa o la tecla F para jugar a pantalla completa."
+        "Desliza la carta o toca una dirección. Norte es optimista, este es arriesgado, oeste es conservador y sur es pesimista. El karma es tu vida: si llega a 0, reencarnas y conservas Clean, INK y la bitácora. Abre la bitácora con el botón Bitácora o la tecla B. Usa Pantalla completa o la tecla F para jugar a pantalla completa."
       );
     };
     els.fullscreenButtons.forEach((btn) => {
@@ -700,7 +1012,8 @@
       btn.onclick = () => showStatInfo(btn.dataset.info);
     });
     document.getElementById("btn-bitacora").onclick = openBitacora;
-    document.getElementById("btn-close-bitacora").onclick = () => els.bitacora.classList.remove("active");
+    if (els.bitacoraTitle) els.bitacoraTitle.onclick = openBitacora;
+    document.getElementById("btn-close-bitacora").onclick = closeBitacora;
     document.getElementById("btn-music").onclick = async () => {
       if (state.musicOn) {
         els.music.pause();
@@ -714,6 +1027,7 @@
       tab.onclick = () => {
         bitacoraTab = tab.dataset.tab;
         document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t === tab));
+        closeTattooDetail();
         renderBitacora();
       };
     });
@@ -731,6 +1045,18 @@
         toggleFullscreen();
         return;
       }
+      if (e.key === "b" || e.key === "B") {
+        e.preventDefault();
+        if (els.tattooDetail && els.tattooDetail.classList.contains("active")) closeTattooDetail();
+        else if (els.bitacora.classList.contains("active")) closeBitacora();
+        else if (!els.minigame.classList.contains("active") && !els.dialog.classList.contains("active")) openBitacora();
+        return;
+      }
+      if (e.key === "Escape" && els.bitacora.classList.contains("active")) {
+        if (els.tattooDetail && els.tattooDetail.classList.contains("active")) closeTattooDetail();
+        else closeBitacora();
+        return;
+      }
       const map = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };
       if (!map[e.key] || !els.game.classList.contains("active")) return;
       if (els.dialog.classList.contains("active") || els.bitacora.classList.contains("active") || els.minigame.classList.contains("active")) return;
@@ -742,7 +1068,7 @@
 
   function init() {
     bind();
-    els.continueBtn.disabled = !load();
+    syncSaveButtons();
     syncFullscreenUi();
   }
 
