@@ -1252,7 +1252,7 @@ window.INK_DATA = {
     "tutorial-compass": {
       speaker: "Guía",
       title: "La brújula",
-      text: "Norte es optimista: avanzas con esperanza. Este es arriesgado: ganas más, pero puedes perder karma. Oeste es conservador: vas con cuidado. Sur es pesimista: rechazas, dudas o te retiras. Elige como quieras; aquí solo practicamos.",
+      text: "Norte es optimista: avanzas con esperanza. Este es arriesgado: ganas más, pero puedes perder karma. Oeste es conservador: vas con cuidado. Sur es pesimista: rechazas, dudas o te retiras. En la ciudad, esas mismas direcciones también cambian el costo de la noche. Elige como quieras; aquí solo practicamos.",
       image: "graffiti",
       guide: true,
       decisions: {
@@ -1265,14 +1265,27 @@ window.INK_DATA = {
     "tutorial-stats": {
       speaker: "Guía",
       title: "Los números de arriba",
-      text: "Arriba están Karma, Clean e INK. Toca cada uno para leer qué significa. Karma es tu vida. Clean sirve para limpiar tatuajes. INK es la tinta de las historias que recuperas. Cuando quieras, elige un camino para seguir.",
+      text: "Arriba están Karma, Clean e INK. Toca cada uno para leer qué significa. Karma es tu vida. Clean sirve para limpiar tatuajes. INK es la tinta de las historias que recuperas. En la ciudad, abajo verás qué noche estás jugando. Cuando quieras, elige un camino para seguir.",
       image: "window",
       guide: true,
       decisions: {
-        up: { text: "Ya miré los números", next: "tutorial-story", ink: 0, clean: 2, karma: 0, tone: "positive" },
-        left: { text: "Seguir con calma", next: "tutorial-story", ink: 0, clean: 2, karma: 0, tone: "careful" },
-        right: { text: "Entrar ya a la historia", next: "tutorial-story", ink: 0, clean: 1, karma: 0, tone: "risky" },
-        down: { text: "Todavía estoy mirando", next: "tutorial-story", ink: 0, clean: 1, karma: 0, tone: "negative" }
+        up: { text: "Ya miré los números", next: "tutorial-nights", ink: 0, clean: 2, karma: 0, tone: "positive" },
+        left: { text: "Seguir con calma", next: "tutorial-nights", ink: 0, clean: 2, karma: 0, tone: "careful" },
+        right: { text: "Entrar ya a la historia", next: "tutorial-nights", ink: 0, clean: 1, karma: 0, tone: "risky" },
+        down: { text: "Todavía estoy mirando", next: "tutorial-nights", ink: 0, clean: 1, karma: 0, tone: "negative" }
+      }
+    },
+    "tutorial-nights": {
+      speaker: "Guía",
+      title: "Las noches de la ciudad",
+      text: "La historia de Thom no tiene tope diario. Cuando se abre la ciudad, cada vida es una noche y hay dos noches por día. Cada noche trae un voto. Norte cuida el karma, oeste limpia con calma, este arriesga y sur guarda la vida. Si se acaban las dos noches, la ciudad duerme hasta mañana.",
+      image: "moon",
+      guide: true,
+      decisions: {
+        up: { text: "Entendido, sigo", next: "tutorial-story", ink: 0, clean: 2, karma: 0, tone: "positive" },
+        left: { text: "Lo anoto y sigo", next: "tutorial-story", ink: 0, clean: 2, karma: 0, tone: "careful" },
+        right: { text: "Quiero ver la ciudad ya", next: "tutorial-story", ink: 0, clean: 1, karma: 0, tone: "risky" },
+        down: { text: "Lo leo otra vez después", next: "tutorial-story", ink: 0, clean: 1, karma: 0, tone: "negative" }
       }
     },
     "tutorial-story": {
@@ -2238,7 +2251,7 @@ window.INK_DATA = {
     "ch9-end": {
       speaker: "Thom",
       title: "Un paso a la vez",
-      text: "En el horizonte hay luz y sombra. Thom sabe que está listo. El ciclo sigue, y cada encuentro puede ser una nueva historia para compartir.",
+      text: "En el horizonte hay luz y sombra. Thom sabe que está listo. La ciudad se abre: cada vida será una noche, con dos noches por día y un voto que cumplir.",
       image: "plaza",
       flags: { chapter9Done: true },
       decisions: {

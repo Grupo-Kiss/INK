@@ -106,6 +106,19 @@ button, .choice, .icon-btn {
   gap: 10px;
 }
 
+.credits {
+  margin-top: 16px;
+  color: rgba(244, 247, 251, 0.48);
+  font-size: 0.78rem;
+  line-height: 1.35;
+  max-width: 22rem;
+}
+
+.credits a {
+  color: rgba(0, 247, 255, 0.72);
+  text-decoration: none;
+}
+
 .btn {
   border: 1px solid var(--neon-blue);
   background: rgba(0, 0, 0, 0.55);

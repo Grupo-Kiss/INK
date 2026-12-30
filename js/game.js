@@ -34,6 +34,7 @@
     clean: document.getElementById("stat-clean"),
     ink: document.getElementById("stat-ink"),
     reborns: document.getElementById("stat-reborns"),
+    rebornsLabel: document.getElementById("stat-reborns-label"),
     level: document.getElementById("stat-level"),
     xp: document.getElementById("stat-xp"),
     bitacora: document.getElementById("bitacora-panel"),
@@ -76,8 +77,24 @@
     musicOn: false,
     tutorialHidden: false,
     lastCityImage: null,
-    lastCityTitle: null
+    lastCityTitle: null,
+    nightsDate: null,
+    nightsLeft: 2,
+    nightOpen: false,
+    nightVow: null,
+    nightVowDone: false,
+    nightKarmaStart: 100,
+    nightTattoosStart: 0,
+    nightPersonality: { up: 0, left: 0, right: 0, down: 0 }
   });
+
+  const NIGHTS_PER_DAY = 2;
+  const VOWS = [
+    { id: "recover", title: "Recuperar un eco", text: "Esta noche, remueve un tatuaje y guarda su historia.", rewardClean: 40, rewardInk: 0 },
+    { id: "sell", title: "Vender una marca", text: "Esta noche, vende un tatuaje a un Marcaris.", rewardClean: 0, rewardInk: 2 },
+    { id: "steady", title: "Llegar entero al ritual", text: "Esta noche, llega al umbral de limpieza con karma 40 o más.", rewardClean: 30, rewardInk: 0 },
+    { id: "listen", title: "Escuchar a un Marcaris", text: "Esta noche, encuentra a Yonas, Dianna, Braston o Elihas y elige un camino.", rewardClean: 0, rewardInk: 1.5 }
+  ];
 
   let state = defaultState();
   let currentCard = null;
@@ -136,6 +153,8 @@
       saved.mode = "city";
       saved.nodeId = "CITY";
     }
+    if (!Number.isFinite(saved.nightsLeft)) saved.nightsLeft = NIGHTS_PER_DAY;
+    if (!saved.nightPersonality) saved.nightPersonality = { up: 0, left: 0, right: 0, down: 0 };
     return saved;
   }
 
@@ -158,7 +177,10 @@
     els.karma.textContent = Math.round(state.karma);
     els.clean.textContent = Math.round(state.clean);
     els.ink.textContent = Number(state.ink.toFixed(1));
-    els.reborns.textContent = state.reborns;
+    els.reborns.textContent = cityUnlocked()
+      ? `${state.nightOpen ? NIGHTS_PER_DAY - state.nightsLeft : Math.max(0, NIGHTS_PER_DAY - state.nightsLeft)}/${NIGHTS_PER_DAY}`
+      : state.reborns;
+    if (els.rebornsLabel) els.rebornsLabel.textContent = cityUnlocked() ? "Noche" : "Reborns";
     els.level.textContent = state.level;
     els.xp.style.width = `${state.xp % 100}%`;
     const hideHint = state.tutorialHidden || Boolean(currentCard && currentCard.guide);
@@ -168,7 +190,7 @@
   const STAT_INFO = {
     karma: {
       title: "Karma",
-      text: "El karma es tu vida. Casi cada decisión gasta un poco. Si llega a 0, reencarnas: vuelves a empezar en la ciudad y conservas Clean, INK, nivel y la bitácora."
+      text: "El karma es tu vida. En la historia, si llega a 0 reencarnas y sigues el capítulo. En la ciudad, cada vida es una noche: si el karma llega a 0, la noche se cierra. Hay dos noches por día. Conservas Clean, INK, nivel y la bitácora."
     },
     clean: {
       title: "Clean",
@@ -316,16 +338,17 @@
 
   function cityDecision(dir) {
     const tone = { up: "positive", left: "careful", right: "risky", down: "negative" }[dir];
-    const inkMap = { up: 0.4, left: 0.2, right: 0.5, down: -0.2 };
-    const cleanMap = { up: 14, left: 10, right: 8, down: 3 };
-    const karmaMap = { up: -1, left: -1, right: -3, down: -2 };
+    const inkMap = { up: 0.2, left: 0.2, right: 0.6, down: 0 };
+    const cleanMap = { up: 6, left: 12, right: 16, down: 0 };
+    const karmaMap = { up: 0, left: -1, right: -3, down: 1 };
     return {
       text: pick(INK_DATA.cityChoices[dir]),
       next: "CITY",
       ink: inkMap[dir],
       clean: cleanMap[dir],
       karma: karmaMap[dir],
-      tone
+      tone,
+      shadow: dir === "right"
     };
   }
 
@@ -336,6 +359,7 @@
     if (state.pendingTattoo) {
       const tattoo = tattooById(state.pendingTattoo);
       const cost = nextTattooCost();
+      if (state.nightVow === "steady" && state.karma >= 40) state.nightVowDone = true;
       return {
         id: "ritual-city",
         speaker: "Limpiador Marcaris",
@@ -408,6 +432,111 @@
     return null;
   }
 
+  function todayKey() {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  }
+
+  function cityUnlocked() {
+    return Boolean(state.flags.chapter9Done) && !pendingStoryChapter()
+      && (state.mode === "city" || state.nodeId === "CITY");
+  }
+
+  function vowById(id) {
+    return VOWS.find((vow) => vow.id === id) || VOWS[0];
+  }
+
+  function refreshNights() {
+    const today = todayKey();
+    if (state.nightsDate !== today) {
+      state.nightsDate = today;
+      state.nightsLeft = NIGHTS_PER_DAY;
+      state.nightOpen = false;
+      state.nightVow = null;
+      state.nightVowDone = false;
+    }
+    if (!Number.isFinite(state.nightsLeft)) state.nightsLeft = NIGHTS_PER_DAY;
+  }
+
+  function closedCityCard() {
+    return {
+      id: "city-closed",
+      speaker: "La ciudad",
+      title: "La ciudad duerme",
+      text: "Hoy ya viviste tus dos noches. Lo ganado sigue en la bitácora. Mañana la ciudad vuelve a abrir dos vidas.",
+      image: "moon",
+      decisions: {
+        up: { text: "Abrir la bitácora", next: "CITY", ink: 0, clean: 0, karma: 0, tone: "positive", openBitacora: true },
+        left: { text: "Revisar la colección", next: "CITY", ink: 0, clean: 0, karma: 0, tone: "careful", openBitacora: true },
+        right: { text: "Mirar el market", next: "CITY", ink: 0, clean: 0, karma: 0, tone: "risky", openBitacora: true },
+        down: { text: "Esperar a mañana", next: "CITY", ink: 0, clean: 0, karma: 0, tone: "negative", openBitacora: true }
+      }
+    };
+  }
+
+  async function beginNight() {
+    refreshNights();
+    if (!cityUnlocked() || state.nightOpen || state.nightsLeft <= 0) return false;
+    state.nightsLeft -= 1;
+    state.nightOpen = true;
+    state.karma = 100;
+    state.nightKarmaStart = 100;
+    state.nightTattoosStart = state.tattoos.length;
+    state.nightPersonality = { up: 0, left: 0, right: 0, down: 0 };
+    state.nightVowDone = false;
+    state.nightVow = pick(VOWS).id;
+    state.pendingTattoo = null;
+    save();
+    updateHud();
+    renderCard();
+    const vow = vowById(state.nightVow);
+    const nightNumber = NIGHTS_PER_DAY - state.nightsLeft;
+    await showDialog(
+      `Noche ${nightNumber} de ${NIGHTS_PER_DAY}`,
+      `${vow.title}. ${vow.text} Norte cuida el karma, oeste limpia con calma, este arriesga una sombra y sur guarda la vida.`
+    );
+    return true;
+  }
+
+  function markVowProgress(card, decision) {
+    if (!state.nightOpen || state.nightVowDone) return;
+    if (state.nightVow === "recover" && decision.removeTattoo && !decision.sold) state.nightVowDone = true;
+    if (state.nightVow === "sell" && decision.removeTattoo && decision.sold) state.nightVowDone = true;
+    if (state.nightVow === "listen" && ["yonas", "dianna", "braston", "elihas"].includes(card.id)) state.nightVowDone = true;
+    if (state.nightVow === "steady" && card.id === "ritual-city" && state.karma >= 40) state.nightVowDone = true;
+  }
+
+  function dominantNightPath() {
+    const counts = DIRS.map((dir) => ({ dir, n: state.nightPersonality[dir] || 0 }));
+    const top = [...counts].sort((a, b) => b.n - a.n)[0];
+    if (!top || !top.n) return "Todavía no hay un camino dominante.";
+    return `Tu camino más usado fue ${DIR_LABEL[top.dir]} (${DIR_MEANING[top.dir]}).`;
+  }
+
+  async function endNight() {
+    const vow = vowById(state.nightVow);
+    if (state.nightVowDone) {
+      state.clean += vow.rewardClean || 0;
+      state.ink = Number((state.ink + (vow.rewardInk || 0)).toFixed(2));
+    }
+    const gained = Math.max(0, state.tattoos.length - (state.nightTattoosStart || 0));
+    const spent = Math.max(0, (state.nightKarmaStart || 100) - 0);
+    state.nightOpen = false;
+    state.karma = 100;
+    state.reborns += 1;
+    state.pendingTattoo = null;
+    save();
+    updateHud();
+    const reward = state.nightVowDone
+      ? `Voto cumplido: ${vow.title}. ${vow.rewardClean ? `+${vow.rewardClean} Clean.` : ""} ${vow.rewardInk ? `+${vow.rewardInk} INK.` : ""}`.trim()
+      : `Voto abierto: ${vow.title}. Lo ganado esta noche se queda igual.`;
+    await showDialog(
+      "La noche se cierra",
+      `${reward} Tatuajes de esta noche: ${gained}. Karma al cierre: 0 de ${state.nightKarmaStart || 100}. ${dominantNightPath()} ${state.nightsLeft > 0 ? `Te queda ${state.nightsLeft} noche.` : "La ciudad duerme hasta mañana."}`
+    );
+    if (state.nightsLeft > 0) await beginNight();
+  }
+
   function resolveCard() {
     const chapter = pendingStoryChapter();
     if (chapter) {
@@ -427,7 +556,7 @@
     if (state.mode === "city" || state.nodeId === "CITY") {
       state.mode = "city";
       state.nodeId = "CITY";
-      currentCard = makeCityCard();
+      currentCard = state.nightOpen ? makeCityCard() : closedCityCard();
       return currentCard;
     }
     const node = INK_DATA.nodes[state.nodeId] || INK_DATA.nodes["tutorial-welcome"];
@@ -498,6 +627,10 @@
     if (busy || !currentCard) return;
     const decision = currentCard.decisions[dir];
     if (!decision) return;
+    if (decision.openBitacora) {
+      openBitacora();
+      return;
+    }
     busy = true;
     hideTutorial();
 
@@ -517,7 +650,13 @@
     state.clean = Math.max(0, state.clean + (decision.clean || 0));
     state.ink = Math.max(0, Number((state.ink + (decision.ink || 0)).toFixed(2)));
     state.personality[dir] += 1;
+    if (state.nightOpen) state.nightPersonality[dir] = (state.nightPersonality[dir] || 0) + 1;
     gainXp(8 + Math.round((decision.ink || 0) * 10));
+    markVowProgress(currentCard, decision);
+    if (decision.shadow && state.mode === "city" && Math.random() < 0.35) {
+      state.karma = clamp(state.karma - 4, 0, 100);
+      await showDialog("Una sombra te sigue", "El camino del este cobró de más. Pierdes 4 de karma.");
+    }
 
     if (decision.removeTattoo) {
       grantTattoo(decision.removeTattoo, decision.sold);
@@ -530,6 +669,9 @@
       state.ritualDelay = 8;
     }
     if (decision.next === "CITY") state.mode = "city";
+    if (state.flags.chapter9Done && state.mode === "city" && !state.nightOpen) {
+      refreshNights();
+    }
     if (state.mode === "city" && !decision.skipTattoo && !decision.removeTattoo && state.ritualDelay > 0) {
       state.ritualDelay -= 1;
     }
@@ -563,7 +705,12 @@
     }
 
     if (state.karma <= 0) {
-      await reincarnate();
+      if (cityUnlocked() && state.nightOpen) await endNight();
+      else await reincarnate();
+    }
+
+    if (state.flags.chapter9Done && state.mode === "city" && !state.nightOpen && state.nightsLeft > 0) {
+      await beginNight();
     }
 
     els.card.style.opacity = "0";
@@ -604,7 +751,7 @@
     save();
     await showDialog(
       "Has reencarnado",
-      "Tus memorias persisten en la tinta. Conservas Clean, INK, nivel y los tatuajes de la bitácora. Una nueva historia comienza en la ciudad."
+      "Tus memorias persisten en la tinta. Conservas Clean, INK, nivel y los tatuajes de la bitácora. La historia sigue: esta reencarnación no gasta una noche de la ciudad."
     );
   }
 
@@ -1032,9 +1179,13 @@
     els.bitacora.classList.remove("active");
   }
 
-  function startGame(fresh) {
+  async function startGame(fresh) {
     state = fresh ? defaultState() : (load() || defaultState());
+    refreshNights();
     showScreen("game");
+    if (!fresh && cityUnlocked() && !state.nightOpen && state.nightsLeft > 0) {
+      await beginNight();
+    }
     renderCard();
     save();
   }
@@ -1124,7 +1275,7 @@
     document.getElementById("btn-howto").onclick = () => {
       showDialog(
         "Cómo se juega",
-        "Desliza la carta o toca una dirección. Norte es optimista, este es arriesgado, oeste es conservador y sur es pesimista. El karma es tu vida: si llega a 0, reencarnas y conservas Clean, INK y la bitácora. Abre la bitácora con el botón Bitácora o la tecla B. Usa Pantalla completa o la tecla F para jugar a pantalla completa."
+        "Desliza la carta o toca una dirección. Norte es optimista, este es arriesgado, oeste es conservador y sur es pesimista. El karma es tu vida: si llega a 0, reencarnas y conservas Clean, INK y la bitácora. La historia de Thom no tiene tope diario. Cuando se abre la ciudad, cada vida es una noche y hay dos noches por día. Cada noche trae un voto: recuperar un eco, vender una marca, llegar entero al ritual o escuchar a un Marcaris. Norte cuida el karma, oeste limpia con calma, este arriesga una sombra y sur guarda la vida. Si se acaban las dos noches, la ciudad duerme hasta mañana y la bitácora sigue abierta. Abre la bitácora con el botón Bitácora o la tecla B. Usa Pantalla completa o la tecla F para jugar a pantalla completa."
       );
     };
     els.fullscreenButtons.forEach((btn) => {
