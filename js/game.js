@@ -118,6 +118,24 @@
     if (!Number.isFinite(saved.skin) || saved.skin + owned < total) {
       saved.skin = remaining;
     }
+    saved.flags = saved.flags || {};
+    const log = Array.isArray(saved.log) ? saved.log : [];
+    const playedOpenCity = saved.nodeId === "CITY"
+      || saved.mode === "city"
+      || owned > 1
+      || log.some((item) => item.title === "Umbral de limpieza" || item.title === "Una encrucijada");
+    if (saved.flags.firstTattoo && playedOpenCity && !saved.flags.chapter9Done) {
+      saved.flags.chapter2Done = true;
+      saved.flags.chapter3Done = true;
+      saved.flags.chapter4Done = true;
+      saved.flags.chapter5Done = true;
+      saved.flags.chapter6Done = true;
+      saved.flags.chapter7Done = true;
+      saved.flags.chapter8Done = true;
+      saved.flags.chapter9Done = true;
+      saved.mode = "city";
+      saved.nodeId = "CITY";
+    }
     return saved;
   }
 
@@ -218,32 +236,49 @@
   }
 
   function isFeminine(character) {
-    return /\b(Tatuada|Dañada|Marcada|La |la )\b/.test(character)
+    return /(Tatuada|Dañada|Marcada|\bLa |\bla )/.test(character)
       || /^(Rita|Sofia|Luna|Tessa|Zara|Elena|Maya|Clara|Raven|Vera|Dahlia|Ivy|Nora|Laura|Penelope|Martha|Miriam|Moria)\b/.test(character);
   }
 
   function polishSpanish(text, feminine) {
     let value = cleanFragment(text)
-      .replace(/\ba el\b/gi, "al")
-      .replace(/\bde el\b/gi, "del");
+      .replace(/(^|[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ])a el\b/gi, "$1al")
+      .replace(/(^|[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ])de el\b/gi, "$1del")
+      .replace(/\bal el\b/gi, "al")
+      .replace(/\ba la la\b/gi, "a la");
     if (feminine) {
       value = value
         .replace(/atraído/g, "atraída")
         .replace(/perdido/g, "perdida")
-        .replace(/cansado/g, "cansada")
         .replace(/observado/g, "observada")
         .replace(/aliviado/g, "aliviada")
+        .replace(/tentado/g, "tentada")
+        .replace(/obligado/g, "obligada")
         .replace(/lo llevó/g, "la llevó")
         .replace(/lo llevaron/g, "la llevaron")
         .replace(/lo distrajo/g, "la distrajo")
         .replace(/lo hizo/g, "la hizo")
+        .replace(/lo hicieron/g, "la hicieron")
         .replace(/lo rodeaba/g, "la rodeaba")
         .replace(/lo envolvía/g, "la envolvía")
         .replace(/lo impulsó/g, "la impulsó")
         .replace(/lo invadió/g, "la invadió")
         .replace(/lo llenó/g, "la llenó")
+        .replace(/lo inundó/g, "la inundó")
+        .replace(/lo acechaba/g, "la acechaba")
+        .replace(/lo cubría/g, "la cubría")
         .replace(/en él/g, "en ella")
-        .replace(/de él/g, "de ella");
+        .replace(/de él/g, "de ella")
+        .replace(/sí mismo/g, "sí misma");
+    } else {
+      value = value
+        .replace(/atraída/g, "atraído")
+        .replace(/perdida/g, "perdido")
+        .replace(/observada/g, "observado")
+        .replace(/aliviada/g, "aliviado")
+        .replace(/tentada/g, "tentado")
+        .replace(/obligada/g, "obligado")
+        .replace(/sí misma/g, "sí mismo");
     }
     return value;
   }
@@ -258,7 +293,10 @@
     const end = cleanFragment(pick(g.ends));
     const feminine = isFeminine(character);
 
-    const opening = ensureSentence(polishSpanish(`${character} ${start} ${place}`, feminine));
+    const startLine = /^(la|el|un|una|su|las|los)\b/i.test(start)
+      ? `${character}. ${capitalize(start)} ${place}`
+      : `${character} ${start} ${place}`;
+    const opening = ensureSentence(polishSpanish(startLine.replace(/\bal el\b/gi, "al"), feminine));
     let development;
     if (needsPlace(middle)) {
       development = ensureSentence(polishSpanish(`${stripEndPunct(middle)} ${place}`, feminine));
