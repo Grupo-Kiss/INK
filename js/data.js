@@ -227,6 +227,7 @@ window.INK_DATA = {
     },
     {
       id: "lantern-heart",
+      image: "assets/art/tattoos/lantern-heart.jpg",
       name: "Farol del pecho",
       category: "Luz",
       rarity: "Fácil",
@@ -238,6 +239,7 @@ window.INK_DATA = {
     },
     {
       id: "dawn-thread",
+      image: "assets/art/tattoos/dawn-thread.jpg",
       name: "Hilo del alba",
       category: "Luz",
       rarity: "Fácil",
@@ -249,6 +251,7 @@ window.INK_DATA = {
     },
     {
       id: "clear-bell",
+      image: "assets/art/tattoos/clear-bell.jpg",
       name: "Campana clara",
       category: "Luz",
       rarity: "Fácil",
@@ -260,6 +263,7 @@ window.INK_DATA = {
     },
     {
       id: "open-window-mark",
+      image: "assets/art/tattoos/open-window-mark.jpg",
       name: "Ventana abierta",
       category: "Luz",
       rarity: "Fácil",
@@ -271,6 +275,7 @@ window.INK_DATA = {
     },
     {
       id: "shadow-stitch",
+      image: "assets/art/tattoos/shadow-stitch.jpg",
       name: "Costura de sombra",
       category: "Sombras",
       rarity: "Difícil",
@@ -282,6 +287,7 @@ window.INK_DATA = {
     },
     {
       id: "night-key",
+      image: "assets/art/tattoos/night-key.jpg",
       name: "Llave nocturna",
       category: "Sombras",
       rarity: "Difícil",
@@ -293,6 +299,7 @@ window.INK_DATA = {
     },
     {
       id: "fog-name",
+      image: "assets/art/tattoos/fog-name.jpg",
       name: "Nombre en la niebla",
       category: "Sombras",
       rarity: "Difícil",
@@ -304,6 +311,7 @@ window.INK_DATA = {
     },
     {
       id: "inner-well",
+      image: "assets/art/tattoos/inner-well.jpg",
       name: "Pozo interior",
       category: "Sombras",
       rarity: "Difícil",
@@ -315,6 +323,7 @@ window.INK_DATA = {
     },
     {
       id: "cedar-root",
+      image: "assets/art/tattoos/cedar-root.jpg",
       name: "Raíz de cedro",
       category: "Naturaleza",
       rarity: "Fácil",
@@ -326,6 +335,7 @@ window.INK_DATA = {
     },
     {
       id: "river-stone",
+      image: "assets/art/tattoos/river-stone.jpg",
       name: "Piedra de río",
       category: "Naturaleza",
       rarity: "Fácil",
@@ -337,6 +347,7 @@ window.INK_DATA = {
     },
     {
       id: "night-fern",
+      image: "assets/art/tattoos/night-fern.jpg",
       name: "Helecho nocturno",
       category: "Naturaleza",
       rarity: "Fácil",
@@ -348,6 +359,7 @@ window.INK_DATA = {
     },
     {
       id: "salt-gull",
+      image: "assets/art/tattoos/salt-gull.jpg",
       name: "Gaviota de sal",
       category: "Naturaleza",
       rarity: "Fácil",
@@ -359,6 +371,7 @@ window.INK_DATA = {
     },
     {
       id: "shield-scar",
+      image: "assets/art/tattoos/shield-scar.jpg",
       name: "Cicatriz de escudo",
       category: "Guerreros",
       rarity: "Muy difícil",
@@ -370,6 +383,7 @@ window.INK_DATA = {
     },
     {
       id: "spear-vow",
+      image: "assets/art/tattoos/spear-vow.jpg",
       name: "Juramento de lanza",
       category: "Guerreros",
       rarity: "Muy difícil",
@@ -381,6 +395,7 @@ window.INK_DATA = {
     },
     {
       id: "fallen-banner",
+      image: "assets/art/tattoos/fallen-banner.jpg",
       name: "Estandarte caído",
       category: "Guerreros",
       rarity: "Muy difícil",
@@ -392,6 +407,7 @@ window.INK_DATA = {
     },
     {
       id: "watch-helm",
+      image: "assets/art/tattoos/watch-helm.jpg",
       name: "Yelmo de vigilia",
       category: "Guerreros",
       rarity: "Muy difícil",
@@ -403,6 +419,7 @@ window.INK_DATA = {
     },
     {
       id: "old-scroll",
+      image: "assets/art/tattoos/old-scroll.jpg",
       name: "Pergamino viejo",
       category: "Sabiduría",
       rarity: "Moderada",
@@ -414,6 +431,7 @@ window.INK_DATA = {
     },
     {
       id: "ink-well",
+      image: "assets/art/tattoos/ink-well.jpg",
       name: "Tintero quieto",
       category: "Sabiduría",
       rarity: "Moderada",
@@ -425,6 +443,7 @@ window.INK_DATA = {
     },
     {
       id: "third-eye-map",
+      image: "assets/art/tattoos/third-eye-map.jpg",
       name: "Mapa del tercer ojo",
       category: "Sabiduría",
       rarity: "Difícil",
@@ -436,6 +455,7 @@ window.INK_DATA = {
     },
     {
       id: "mentor-knot",
+      image: "assets/art/tattoos/mentor-knot.jpg",
       name: "Nudo de mentor",
       category: "Sabiduría",
       rarity: "Moderada",
@@ -447,6 +467,7 @@ window.INK_DATA = {
     },
     {
       id: "folded-map",
+      image: "assets/art/tattoos/folded-map.jpg",
       name: "Mapa plegado",
       category: "Viaje",
       rarity: "Moderada",
@@ -458,6 +479,7 @@ window.INK_DATA = {
     },
     {
       id: "train-ticket",
+      image: "assets/art/tattoos/train-ticket.jpg",
       name: "Boleto sin fecha",
       category: "Viaje",
       rarity: "Moderada",
@@ -469,6 +491,7 @@ window.INK_DATA = {
     },
     {
       id: "harbor-rope",
+      image: "assets/art/tattoos/harbor-rope.jpg",
       name: "Soga de puerto",
       category: "Viaje",
       rarity: "Moderada",
@@ -480,6 +503,7 @@ window.INK_DATA = {
     },
     {
       id: "northless-star",
+      image: "assets/art/tattoos/northless-star.jpg",
       name: "Estrella sin norte",
       category: "Viaje",
       rarity: "Moderada",
@@ -491,6 +515,7 @@ window.INK_DATA = {
     },
     {
       id: "shared-pulse",
+      image: "assets/art/tattoos/shared-pulse.jpg",
       name: "Pulso compartido",
       category: "Amor",
       rarity: "Fácil",
@@ -502,6 +527,7 @@ window.INK_DATA = {
     },
     {
       id: "kept-letter",
+      image: "assets/art/tattoos/kept-letter.jpg",
       name: "Carta guardada",
       category: "Amor",
       rarity: "Fácil",
@@ -513,6 +539,7 @@ window.INK_DATA = {
     },
     {
       id: "two-cups",
+      image: "assets/art/tattoos/two-cups.jpg",
       name: "Dos tazas",
       category: "Amor",
       rarity: "Fácil",
@@ -524,6 +551,7 @@ window.INK_DATA = {
     },
     {
       id: "warm-ring",
+      image: "assets/art/tattoos/warm-ring.jpg",
       name: "Anillo tibio",
       category: "Amor",
       rarity: "Fácil",
@@ -535,6 +563,7 @@ window.INK_DATA = {
     },
     {
       id: "house-key",
+      image: "assets/art/tattoos/house-key.jpg",
       name: "Llave de casa",
       category: "Familia",
       rarity: "Moderada",
@@ -546,6 +575,7 @@ window.INK_DATA = {
     },
     {
       id: "table-circle",
+      image: "assets/art/tattoos/table-circle.jpg",
       name: "Mesa redonda",
       category: "Familia",
       rarity: "Moderada",
@@ -557,6 +587,7 @@ window.INK_DATA = {
     },
     {
       id: "inherited-stitch",
+      image: "assets/art/tattoos/inherited-stitch.jpg",
       name: "Puntada heredada",
       category: "Familia",
       rarity: "Moderada",
@@ -568,6 +599,7 @@ window.INK_DATA = {
     },
     {
       id: "name-bracelet",
+      image: "assets/art/tattoos/name-bracelet.jpg",
       name: "Pulsera de nombres",
       category: "Familia",
       rarity: "Moderada",
@@ -579,6 +611,7 @@ window.INK_DATA = {
     },
     {
       id: "night-note",
+      image: "assets/art/tattoos/night-note.jpg",
       name: "Nota nocturna",
       category: "Música",
       rarity: "Moderada",
@@ -590,6 +623,7 @@ window.INK_DATA = {
     },
     {
       id: "broken-drum",
+      image: "assets/art/tattoos/broken-drum.jpg",
       name: "Tambor rajado",
       category: "Música",
       rarity: "Moderada",
@@ -601,6 +635,7 @@ window.INK_DATA = {
     },
     {
       id: "silent-violin",
+      image: "assets/art/tattoos/silent-violin.jpg",
       name: "Violín en silencio",
       category: "Música",
       rarity: "Moderada",
@@ -612,6 +647,7 @@ window.INK_DATA = {
     },
     {
       id: "radio-static",
+      image: "assets/art/tattoos/radio-static.jpg",
       name: "Radio con estática",
       category: "Música",
       rarity: "Moderada",
@@ -623,6 +659,7 @@ window.INK_DATA = {
     },
     {
       id: "stopped-watch",
+      image: "assets/art/tattoos/stopped-watch.jpg",
       name: "Reloj detenido",
       category: "Tiempo",
       rarity: "Moderada",
@@ -634,6 +671,7 @@ window.INK_DATA = {
     },
     {
       id: "calendar-leaf",
+      image: "assets/art/tattoos/calendar-leaf.jpg",
       name: "Hoja de almanaque",
       category: "Tiempo",
       rarity: "Moderada",
@@ -645,6 +683,7 @@ window.INK_DATA = {
     },
     {
       id: "slow-spiral",
+      image: "assets/art/tattoos/slow-spiral.jpg",
       name: "Espiral lenta",
       category: "Tiempo",
       rarity: "Moderada",
@@ -656,6 +695,7 @@ window.INK_DATA = {
     },
     {
       id: "ember-seed",
+      image: "assets/art/tattoos/ember-seed.jpg",
       name: "Semilla de brasa",
       category: "Elementos",
       rarity: "Muy difícil",
@@ -667,6 +707,7 @@ window.INK_DATA = {
     },
     {
       id: "tide-mark",
+      image: "assets/art/tattoos/tide-mark.jpg",
       name: "Marca de marea",
       category: "Elementos",
       rarity: "Muy difícil",
@@ -678,6 +719,7 @@ window.INK_DATA = {
     },
     {
       id: "open-lung",
+      image: "assets/art/tattoos/open-lung.jpg",
       name: "Pulmón de aire",
       category: "Elementos",
       rarity: "Muy difícil",
@@ -689,6 +731,7 @@ window.INK_DATA = {
     },
     {
       id: "clay-hand",
+      image: "assets/art/tattoos/clay-hand.jpg",
       name: "Mano de barro",
       category: "Elementos",
       rarity: "Muy difícil",
@@ -700,6 +743,7 @@ window.INK_DATA = {
     },
     {
       id: "wish-lantern",
+      image: "assets/art/tattoos/wish-lantern.jpg",
       name: "Farol de deseo",
       category: "Sueños",
       rarity: "Moderada",
@@ -711,6 +755,7 @@ window.INK_DATA = {
     },
     {
       id: "cloud-stair",
+      image: "assets/art/tattoos/cloud-stair.jpg",
       name: "Escalera de nube",
       category: "Sueños",
       rarity: "Moderada",
@@ -722,6 +767,7 @@ window.INK_DATA = {
     },
     {
       id: "sleeping-star",
+      image: "assets/art/tattoos/sleeping-star.jpg",
       name: "Estrella dormida",
       category: "Sueños",
       rarity: "Moderada",
@@ -733,6 +779,7 @@ window.INK_DATA = {
     },
     {
       id: "glyph-door",
+      image: "assets/art/tattoos/glyph-door.jpg",
       name: "Puerta de glifos",
       category: "Historia",
       rarity: "Moderada",
@@ -744,6 +791,7 @@ window.INK_DATA = {
     },
     {
       id: "broken-tablet",
+      image: "assets/art/tattoos/broken-tablet.jpg",
       name: "Tablilla rota",
       category: "Historia",
       rarity: "Moderada",
@@ -755,6 +803,7 @@ window.INK_DATA = {
     },
     {
       id: "ancestor-mask",
+      image: "assets/art/tattoos/ancestor-mask.jpg",
       name: "Máscara ancestral",
       category: "Historia",
       rarity: "Difícil",
@@ -766,6 +815,7 @@ window.INK_DATA = {
     },
     {
       id: "gear-heart",
+      image: "assets/art/tattoos/gear-heart.jpg",
       name: "Corazón de engranaje",
       category: "Tecnología",
       rarity: "Difícil",
@@ -777,6 +827,7 @@ window.INK_DATA = {
     },
     {
       id: "signal-bird",
+      image: "assets/art/tattoos/signal-bird.jpg",
       name: "Pájaro de señal",
       category: "Tecnología",
       rarity: "Difícil",
@@ -788,6 +839,7 @@ window.INK_DATA = {
     },
     {
       id: "quiet-server",
+      image: "assets/art/tattoos/quiet-server.jpg",
       name: "Servidor quieto",
       category: "Tecnología",
       rarity: "Difícil",
@@ -799,6 +851,7 @@ window.INK_DATA = {
     },
     {
       id: "breath-circle",
+      image: "assets/art/tattoos/breath-circle.jpg",
       name: "Círculo de aliento",
       category: "Espiritualidad",
       rarity: "Difícil",
@@ -810,6 +863,7 @@ window.INK_DATA = {
     },
     {
       id: "empty-bowl",
+      image: "assets/art/tattoos/empty-bowl.jpg",
       name: "Cuenco vacío",
       category: "Espiritualidad",
       rarity: "Difícil",
@@ -821,6 +875,7 @@ window.INK_DATA = {
     },
     {
       id: "path-beads",
+      image: "assets/art/tattoos/path-beads.jpg",
       name: "Cuentas del camino",
       category: "Espiritualidad",
       rarity: "Difícil",
@@ -832,6 +887,7 @@ window.INK_DATA = {
     },
     {
       id: "open-cage",
+      image: "assets/art/tattoos/open-cage.jpg",
       name: "Jaula abierta",
       category: "Libertad",
       rarity: "Moderada",
@@ -843,6 +899,7 @@ window.INK_DATA = {
     },
     {
       id: "cut-ribbon",
+      image: "assets/art/tattoos/cut-ribbon.jpg",
       name: "Cinta cortada",
       category: "Libertad",
       rarity: "Moderada",
@@ -854,6 +911,7 @@ window.INK_DATA = {
     },
     {
       id: "wing-scar",
+      image: "assets/art/tattoos/wing-scar.jpg",
       name: "Cicatriz de ala",
       category: "Libertad",
       rarity: "Moderada",
@@ -865,6 +923,7 @@ window.INK_DATA = {
     },
     {
       id: "sealed-letter",
+      image: "assets/art/tattoos/sealed-letter.jpg",
       name: "Carta sellada",
       category: "Misterio",
       rarity: "Difícil",
@@ -876,6 +935,7 @@ window.INK_DATA = {
     },
     {
       id: "mirror-shard",
+      image: "assets/art/tattoos/mirror-shard.jpg",
       name: "Esquirla de espejo",
       category: "Misterio",
       rarity: "Difícil",
@@ -887,6 +947,7 @@ window.INK_DATA = {
     },
     {
       id: "hidden-stair",
+      image: "assets/art/tattoos/hidden-stair.jpg",
       name: "Escalera oculta",
       category: "Misterio",
       rarity: "Difícil",
@@ -898,6 +959,7 @@ window.INK_DATA = {
     },
     {
       id: "twin-knot",
+      image: "assets/art/tattoos/twin-knot.jpg",
       name: "Nudo gemelo",
       category: "Amistad",
       rarity: "Fácil",
@@ -909,6 +971,7 @@ window.INK_DATA = {
     },
     {
       id: "shared-umbrella",
+      image: "assets/art/tattoos/shared-umbrella.jpg",
       name: "Paraguas compartido",
       category: "Amistad",
       rarity: "Fácil",
@@ -920,6 +983,7 @@ window.INK_DATA = {
     },
     {
       id: "late-call",
+      image: "assets/art/tattoos/late-call.jpg",
       name: "Llamada tarde",
       category: "Amistad",
       rarity: "Fácil",
@@ -931,6 +995,7 @@ window.INK_DATA = {
     },
     {
       id: "odd-angle",
+      image: "assets/art/tattoos/odd-angle.jpg",
       name: "Ángulo impar",
       category: "Innovación",
       rarity: "Difícil",
@@ -942,6 +1007,7 @@ window.INK_DATA = {
     },
     {
       id: "paper-machine",
+      image: "assets/art/tattoos/paper-machine.jpg",
       name: "Máquina de papel",
       category: "Innovación",
       rarity: "Difícil",
@@ -953,6 +1019,7 @@ window.INK_DATA = {
     },
     {
       id: "new-constellation",
+      image: "assets/art/tattoos/new-constellation.jpg",
       name: "Constelación nueva",
       category: "Innovación",
       rarity: "Difícil",
@@ -964,6 +1031,7 @@ window.INK_DATA = {
     },
     {
       id: "mended-bowl",
+      image: "assets/art/tattoos/mended-bowl.jpg",
       name: "Cuenco reparado",
       category: "Resiliencia",
       rarity: "Fácil",
@@ -975,6 +1043,7 @@ window.INK_DATA = {
     },
     {
       id: "second-step",
+      image: "assets/art/tattoos/second-step.jpg",
       name: "Segundo paso",
       category: "Resiliencia",
       rarity: "Fácil",
@@ -986,6 +1055,7 @@ window.INK_DATA = {
     },
     {
       id: "bent-reed",
+      image: "assets/art/tattoos/bent-reed.jpg",
       name: "Junco doblado",
       category: "Resiliencia",
       rarity: "Fácil",
@@ -997,6 +1067,7 @@ window.INK_DATA = {
     },
     {
       id: "chain-link",
+      image: "assets/art/tattoos/chain-link.jpg",
       name: "Eslabón vivo",
       category: "Cadenas",
       rarity: "Muy difícil",
@@ -1008,6 +1079,7 @@ window.INK_DATA = {
     },
     {
       id: "bound-hands",
+      image: "assets/art/tattoos/bound-hands.jpg",
       name: "Manos atadas",
       category: "Cadenas",
       rarity: "Muy difícil",
@@ -1019,6 +1091,7 @@ window.INK_DATA = {
     },
     {
       id: "story-lock",
+      image: "assets/art/tattoos/story-lock.jpg",
       name: "Candado de cuento",
       category: "Cadenas",
       rarity: "Muy difícil",
@@ -1030,6 +1103,7 @@ window.INK_DATA = {
     },
     {
       id: "tale-fox",
+      image: "assets/art/tattoos/tale-fox.jpg",
       name: "Zorro del cuento",
       category: "Cuentos",
       rarity: "Muy difícil",
@@ -1041,6 +1115,7 @@ window.INK_DATA = {
     },
     {
       id: "glass-slipper-neon",
+      image: "assets/art/tattoos/glass-slipper-neon.jpg",
       name: "Zapato de neón",
       category: "Cuentos",
       rarity: "Muy difícil",
@@ -1052,6 +1127,7 @@ window.INK_DATA = {
     },
     {
       id: "well-of-tales",
+      image: "assets/art/tattoos/well-of-tales.jpg",
       name: "Pozo de relatos",
       category: "Cuentos",
       rarity: "Muy difícil",
@@ -1063,6 +1139,7 @@ window.INK_DATA = {
     },
     {
       id: "ink-bridge",
+      image: "assets/art/tattoos/ink-bridge.jpg",
       name: "Puente de tinta",
       category: "Viaje",
       rarity: "Moderada",
@@ -1074,6 +1151,7 @@ window.INK_DATA = {
     },
     {
       id: "quiet-crown",
+      image: "assets/art/tattoos/quiet-crown.jpg",
       name: "Corona quieta",
       category: "Sabiduría",
       rarity: "Difícil",
@@ -1085,6 +1163,7 @@ window.INK_DATA = {
     },
     {
       id: "rain-lantern",
+      image: "assets/art/tattoos/rain-lantern.jpg",
       name: "Farol bajo lluvia",
       category: "Luz",
       rarity: "Fácil",
@@ -1096,6 +1175,7 @@ window.INK_DATA = {
     },
     {
       id: "city-root",
+      image: "assets/art/tattoos/city-root.jpg",
       name: "Raíz de asfalto",
       category: "Naturaleza",
       rarity: "Fácil",
@@ -1107,6 +1187,7 @@ window.INK_DATA = {
     },
     {
       id: "echo-mask",
+      image: "assets/art/tattoos/echo-mask.jpg",
       name: "Máscara de eco",
       category: "Sombras",
       rarity: "Difícil",
@@ -1118,6 +1199,7 @@ window.INK_DATA = {
     },
     {
       id: "ally-mark",
+      image: "assets/art/tattoos/ally-mark.jpg",
       name: "Marca de aliado",
       category: "Amistad",
       rarity: "Fácil",
@@ -1129,6 +1211,7 @@ window.INK_DATA = {
     },
     {
       id: "threshold-key",
+      image: "assets/art/tattoos/threshold-key.jpg",
       name: "Llave del umbral",
       category: "Misterio",
       rarity: "Difícil",
@@ -1140,6 +1223,7 @@ window.INK_DATA = {
     },
     {
       id: "last-echo",
+      image: "assets/art/tattoos/last-echo.jpg",
       name: "Último eco",
       category: "Misterio",
       rarity: "Difícil",
