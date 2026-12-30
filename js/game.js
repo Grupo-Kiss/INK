@@ -67,7 +67,7 @@
     mode: "story",
     flags: {},
     tattoos: [],
-    skin: 16,
+    skin: 100,
     log: [],
     personality: { up: 0, left: 0, right: 0, down: 0 },
     seenEncounters: [],
@@ -108,11 +108,21 @@
     if (els.bitacoraTitle) els.bitacoraTitle.disabled = false;
   }
 
+  function migrateSave(saved) {
+    const total = INK_DATA.tattoos.length;
+    const owned = Array.isArray(saved.tattoos) ? saved.tattoos.length : 0;
+    const remaining = Math.max(0, total - owned);
+    if (!Number.isFinite(saved.skin) || saved.skin + owned < total) {
+      saved.skin = remaining;
+    }
+    return saved;
+  }
+
   function load() {
     try {
       const raw = localStorage.getItem(SAVE_KEY);
       if (!raw) return null;
-      return { ...defaultState(), ...JSON.parse(raw) };
+      return migrateSave({ ...defaultState(), ...JSON.parse(raw) });
     } catch {
       return null;
     }
@@ -325,7 +335,7 @@
 
   function nextTattooCost() {
     const removed = state.tattoos.length;
-    return 180 + removed * 70;
+    return 180 + removed * 16;
   }
 
   function nextLockedTattoo() {
@@ -339,6 +349,10 @@
     if (state.flags.chapter2Done && !state.flags.chapter3Done) return "ch3";
     if (state.flags.chapter3Done && !state.flags.chapter4Done) return "ch4";
     if (state.flags.chapter4Done && !state.flags.chapter5Done) return "ch5";
+    if (state.flags.chapter5Done && !state.flags.chapter6Done) return "ch6";
+    if (state.flags.chapter6Done && !state.flags.chapter7Done) return "ch7";
+    if (state.flags.chapter7Done && !state.flags.chapter8Done) return "ch8";
+    if (state.flags.chapter8Done && !state.flags.chapter9Done) return "ch9";
     return null;
   }
 
@@ -350,7 +364,11 @@
       const finishingPrev = (chapter === "ch2" && nodeId === "ritual-clean")
         || (chapter === "ch3" && nodeId === "ch2-end")
         || (chapter === "ch4" && nodeId === "ch3-end")
-        || (chapter === "ch5" && nodeId === "ch4-end");
+        || (chapter === "ch5" && nodeId === "ch4-end")
+        || (chapter === "ch6" && nodeId === "ch5-end")
+        || (chapter === "ch7" && nodeId === "ch6-end")
+        || (chapter === "ch8" && nodeId === "ch7-end")
+        || (chapter === "ch9" && nodeId === "ch8-end");
       state.mode = "story";
       if (!onChapter && !finishingPrev) state.nodeId = `${chapter}-start`;
     }
@@ -701,6 +719,10 @@
     });
   }
 
+  function tattooImageSrc(catalog) {
+    return (catalog && catalog.image) || "assets/art/tattoos/placeholder.svg";
+  }
+
   function closeTattooDetail() {
     if (!els.tattooDetail) return;
     els.tattooDetail.hidden = true;
@@ -729,6 +751,7 @@
     } else {
       els.tattooDetail.innerHTML = `
         <button class="btn ghost detail-back" id="btn-close-detail">Volver</button>
+        <img class="detail-art" src="${tattooImageSrc(catalog)}" alt="${owned.name}" />
         <p class="detail-kicker">${owned.status === "vendido" ? "Vendido a un Marcaris" : "Removido y guardado"}</p>
         <h3>${owned.name}</h3>
         <p class="muted">${owned.category} · ${owned.rarity} · ${owned.size}</p>
@@ -754,7 +777,7 @@
       </button>`;
     }
     return `<button type="button" class="tattoo-tile ${owned.status === "vendido" ? "sold" : "kept"}" data-tattoo="${catalog.id}">
-      <span class="tile-mark">${owned.status === "vendido" ? "◇" : "✦"}</span>
+      <img class="tile-art" src="${tattooImageSrc(catalog)}" alt="" />
       <strong>${owned.name}</strong>
       <small>${owned.category} · ${owned.rarity}</small>
       <em>${owned.status}</em>
@@ -779,7 +802,7 @@
     els.bitacoraBody.innerHTML = `
       <article class="collection-hero">
         <div class="body-map">
-          <div class="skin"><div class="ink-layer" style="opacity:${clamp(state.skin / 16, 0.12, 1)}"></div></div>
+          <div class="skin"><div class="ink-layer" style="opacity:${clamp(state.skin / Math.max(INK_DATA.tattoos.length, 1), 0.12, 1)}"></div></div>
           <div>
             <strong>Colección de ecos</strong>
             <p class="muted">${stats.owned} de ${stats.total} historias recuperadas. ${state.skin} marcas siguen en el cuerpo.</p>
@@ -869,6 +892,7 @@
         </article>
         ${state.tattoos.length ? `<div class="market-list">${state.tattoos.map((tattoo) => `
           <button type="button" class="market-row" data-tattoo="${tattoo.id}">
+            <img class="market-art" src="${tattooImageSrc(tattooById(tattoo.id) || tattoo)}" alt="" />
             <span>
               <strong>${tattoo.name}</strong>
               <small>${tattoo.status} · ${tattoo.category}</small>

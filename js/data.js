@@ -35,6 +35,7 @@ window.INK_DATA = {
   tattoos: [
     {
       id: "green-bird",
+      image: "assets/art/tattoos/green-bird.jpg",
       name: "Pájaro de plumas verdes",
       category: "Libertad",
       rarity: "Común",
@@ -46,6 +47,7 @@ window.INK_DATA = {
     },
     {
       id: "broken-chain",
+      image: "assets/art/tattoos/broken-chain.jpg",
       name: "Cadena rota",
       category: "Libertad",
       rarity: "Moderada",
@@ -57,6 +59,7 @@ window.INK_DATA = {
     },
     {
       id: "neon-moth",
+      image: "assets/art/tattoos/neon-moth.jpg",
       name: "Polilla de neón",
       category: "Luz",
       rarity: "Fácil",
@@ -68,6 +71,7 @@ window.INK_DATA = {
     },
     {
       id: "compass",
+      image: "assets/art/tattoos/compass.jpg",
       name: "Brújula sin norte",
       category: "Viaje",
       rarity: "Moderada",
@@ -79,6 +83,7 @@ window.INK_DATA = {
     },
     {
       id: "lotus-circuit",
+      image: "assets/art/tattoos/lotus-circuit.jpg",
       name: "Loto de circuitos",
       category: "Tecnología",
       rarity: "Difícil",
@@ -90,6 +95,7 @@ window.INK_DATA = {
     },
     {
       id: "wolf-moon",
+      image: "assets/art/tattoos/wolf-moon.jpg",
       name: "Lobo bajo la luna",
       category: "Naturaleza",
       rarity: "Fácil",
@@ -101,6 +107,7 @@ window.INK_DATA = {
     },
     {
       id: "hourglass",
+      image: "assets/art/tattoos/hourglass.jpg",
       name: "Reloj de arena",
       category: "Tiempo",
       rarity: "Moderada",
@@ -112,6 +119,7 @@ window.INK_DATA = {
     },
     {
       id: "phoenix",
+      image: "assets/art/tattoos/phoenix.jpg",
       name: "Fénix de ceniza",
       category: "Resiliencia",
       rarity: "Fácil",
@@ -123,6 +131,7 @@ window.INK_DATA = {
     },
     {
       id: "rune-eye",
+      image: "assets/art/tattoos/rune-eye.jpg",
       name: "Ojo rúnico",
       category: "Misterio",
       rarity: "Difícil",
@@ -134,6 +143,7 @@ window.INK_DATA = {
     },
     {
       id: "mandala",
+      image: "assets/art/tattoos/mandala.jpg",
       name: "Mandala del umbral",
       category: "Espiritualidad",
       rarity: "Difícil",
@@ -145,6 +155,7 @@ window.INK_DATA = {
     },
     {
       id: "koi",
+      image: "assets/art/tattoos/koi.jpg",
       name: "Koi de tinta negra",
       category: "Naturaleza",
       rarity: "Fácil",
@@ -156,6 +167,7 @@ window.INK_DATA = {
     },
     {
       id: "anchor",
+      image: "assets/art/tattoos/anchor.jpg",
       name: "Ancla y pulsera",
       category: "Amistad",
       rarity: "Fácil",
@@ -167,6 +179,7 @@ window.INK_DATA = {
     },
     {
       id: "warrior-x",
+      image: "assets/art/tattoos/warrior-x.jpg",
       name: "Guerrero de la X",
       category: "Guerreros",
       rarity: "Muy difícil",
@@ -178,6 +191,7 @@ window.INK_DATA = {
     },
     {
       id: "rain-mask",
+      image: "assets/art/tattoos/rain-mask.jpg",
       name: "Máscara de lluvia",
       category: "Sombras",
       rarity: "Difícil",
@@ -189,6 +203,7 @@ window.INK_DATA = {
     },
     {
       id: "family-thread",
+      image: "assets/art/tattoos/family-thread.jpg",
       name: "Hilo familiar",
       category: "Familia",
       rarity: "Moderada",
@@ -200,6 +215,7 @@ window.INK_DATA = {
     },
     {
       id: "dragon-light",
+      image: "assets/art/tattoos/dragon-light.jpg",
       name: "Dragón de luz",
       category: "Sueños",
       rarity: "Moderada",
@@ -208,6 +224,930 @@ window.INK_DATA = {
       market: 240,
       clean: 250,
       story: "No escupe fuego: escupe recuerdos. Quien lo remueve oye, por un segundo, la voz de su infancia."
+    },
+    {
+      id: "lantern-heart",
+      name: "Farol del pecho",
+      category: "Luz",
+      rarity: "Fácil",
+      size: "Pequeño",
+      ink: 3,
+      market: 90,
+      clean: 110,
+      story: "Un farol pequeño late bajo la piel. No ilumina la calle: ilumina el momento en que alguien decidió no apagarse."
+    },
+    {
+      id: "dawn-thread",
+      name: "Hilo del alba",
+      category: "Luz",
+      rarity: "Fácil",
+      size: "Mediano",
+      ink: 3,
+      market: 95,
+      clean: 115,
+      story: "Una línea dorada cruza la muñeca. Recuerda la mañana en que el miedo llegó tarde."
+    },
+    {
+      id: "clear-bell",
+      name: "Campana clara",
+      category: "Luz",
+      rarity: "Fácil",
+      size: "Pequeño",
+      ink: 2,
+      market: 80,
+      clean: 100,
+      story: "Una campana sin badajo. Suena cuando alguien dice la verdad aunque tiemble."
+    },
+    {
+      id: "open-window-mark",
+      name: "Ventana abierta",
+      category: "Luz",
+      rarity: "Fácil",
+      size: "Mediano",
+      ink: 3,
+      market: 100,
+      clean: 120,
+      story: "Un marco vacío. Quien lo lleva aprendió a dejar entrar aire después de años de cuarto cerrado."
+    },
+    {
+      id: "shadow-stitch",
+      name: "Costura de sombra",
+      category: "Sombras",
+      rarity: "Difícil",
+      size: "Mediano",
+      ink: 5,
+      market: 170,
+      clean: 185,
+      story: "Puntadas negras cierran una herida que no se ve. No borran el dolor: lo vuelven habitable."
+    },
+    {
+      id: "night-key",
+      name: "Llave nocturna",
+      category: "Sombras",
+      rarity: "Difícil",
+      size: "Pequeño",
+      ink: 6,
+      market: 190,
+      clean: 180,
+      story: "Una llave que solo gira de noche. Abre la puerta de un recuerdo que la ciudad quiso tapiar."
+    },
+    {
+      id: "fog-name",
+      name: "Nombre en la niebla",
+      category: "Sombras",
+      rarity: "Difícil",
+      size: "Mediano",
+      ink: 5,
+      market: 175,
+      clean: 190,
+      story: "Letras que se leen solo cuando baja la niebla. Detrás hay alguien que todavía espera ser nombrado."
+    },
+    {
+      id: "inner-well",
+      name: "Pozo interior",
+      category: "Sombras",
+      rarity: "Difícil",
+      size: "Grande",
+      ink: 7,
+      market: 210,
+      clean: 220,
+      story: "Un pozo dibujado en la espalda. Bajar no es caer: es ir a buscar lo que se escondió."
+    },
+    {
+      id: "cedar-root",
+      name: "Raíz de cedro",
+      category: "Naturaleza",
+      rarity: "Fácil",
+      size: "Mediano",
+      ink: 3,
+      market: 100,
+      clean: 125,
+      story: "Raíces que no se ven y aun así sostienen. El tatuaje recuerda que crecer también ocurre bajo tierra."
+    },
+    {
+      id: "river-stone",
+      name: "Piedra de río",
+      category: "Naturaleza",
+      rarity: "Fácil",
+      size: "Pequeño",
+      ink: 2,
+      market: 85,
+      clean: 105,
+      story: "Una piedra lisa. El agua no la venció: la fue volviendo más ella misma."
+    },
+    {
+      id: "night-fern",
+      name: "Helecho nocturno",
+      category: "Naturaleza",
+      rarity: "Fácil",
+      size: "Mediano",
+      ink: 3,
+      market: 95,
+      clean: 120,
+      story: "Un helecho que abre hojas en la oscuridad. Enseña que hay vidas que no necesitan escenario."
+    },
+    {
+      id: "salt-gull",
+      name: "Gaviota de sal",
+      category: "Naturaleza",
+      rarity: "Fácil",
+      size: "Pequeño",
+      ink: 3,
+      market: 90,
+      clean: 110,
+      story: "Alas con salitre. Quien la lleva volvió de un viaje más liviano, no más limpio."
+    },
+    {
+      id: "shield-scar",
+      name: "Cicatriz de escudo",
+      category: "Guerreros",
+      rarity: "Muy difícil",
+      size: "Grande",
+      ink: 8,
+      market: 300,
+      clean: 320,
+      story: "Un escudo partido. No celebra el golpe: celebra haber seguido de pie después."
+    },
+    {
+      id: "spear-vow",
+      name: "Juramento de lanza",
+      category: "Guerreros",
+      rarity: "Muy difícil",
+      size: "Mediano",
+      ink: 8,
+      market: 290,
+      clean: 310,
+      story: "Una lanza apoyada, no alzada. El juramento era proteger, no conquistar."
+    },
+    {
+      id: "fallen-banner",
+      name: "Estandarte caído",
+      category: "Guerreros",
+      rarity: "Muy difícil",
+      size: "Grande",
+      ink: 9,
+      market: 330,
+      clean: 340,
+      story: "Una tela rota en el suelo. Quien la recoge entiende que perder también puede ser un acto de cuidado."
+    },
+    {
+      id: "watch-helm",
+      name: "Yelmo de vigilia",
+      category: "Guerreros",
+      rarity: "Muy difícil",
+      size: "Mediano",
+      ink: 8,
+      market: 310,
+      clean: 315,
+      story: "Un yelmo vacío. Recuerda las noches en que alguien se quedó despierto para que otros durmieran."
+    },
+    {
+      id: "old-scroll",
+      name: "Pergamino viejo",
+      category: "Sabiduría",
+      rarity: "Moderada",
+      size: "Mediano",
+      ink: 4,
+      market: 140,
+      clean: 155,
+      story: "Un rollo con una sola frase legible: escuchar antes de limpiar."
+    },
+    {
+      id: "ink-well",
+      name: "Tintero quieto",
+      category: "Sabiduría",
+      rarity: "Moderada",
+      size: "Pequeño",
+      ink: 4,
+      market: 130,
+      clean: 145,
+      story: "Un tintero sin pluma. La sabiduría a veces es no escribir todavía."
+    },
+    {
+      id: "third-eye-map",
+      name: "Mapa del tercer ojo",
+      category: "Sabiduría",
+      rarity: "Difícil",
+      size: "Mediano",
+      ink: 6,
+      market: 200,
+      clean: 195,
+      story: "Un ojo cerrado sobre un mapa. Ve caminos que no aparecen en las calles."
+    },
+    {
+      id: "mentor-knot",
+      name: "Nudo de mentor",
+      category: "Sabiduría",
+      rarity: "Moderada",
+      size: "Pequeño",
+      ink: 4,
+      market: 135,
+      clean: 150,
+      story: "Dos hilos que se enseñan a sostenerse. Uno guía, el otro pregunta."
+    },
+    {
+      id: "folded-map",
+      name: "Mapa plegado",
+      category: "Viaje",
+      rarity: "Moderada",
+      size: "Mediano",
+      ink: 4,
+      market: 140,
+      clean: 150,
+      story: "Un mapa que cabe en el bolsillo. No promete destino: promete que hay más de un camino."
+    },
+    {
+      id: "train-ticket",
+      name: "Boleto sin fecha",
+      category: "Viaje",
+      rarity: "Moderada",
+      size: "Pequeño",
+      ink: 3,
+      market: 120,
+      clean: 135,
+      story: "Un boleto en blanco. El viaje importante todavía no tiene horario."
+    },
+    {
+      id: "harbor-rope",
+      name: "Soga de puerto",
+      category: "Viaje",
+      rarity: "Moderada",
+      size: "Mediano",
+      ink: 4,
+      market: 145,
+      clean: 155,
+      story: "Una soga que amarra y suelta. Quien viaja aprende las dos cosas."
+    },
+    {
+      id: "northless-star",
+      name: "Estrella sin norte",
+      category: "Viaje",
+      rarity: "Moderada",
+      size: "Pequeño",
+      ink: 4,
+      market: 130,
+      clean: 140,
+      story: "Una estrella que no se queda quieta. Sirve para caminar, no para quedarse."
+    },
+    {
+      id: "shared-pulse",
+      name: "Pulso compartido",
+      category: "Amor",
+      rarity: "Fácil",
+      size: "Pequeño",
+      ink: 2,
+      market: 85,
+      clean: 100,
+      story: "Dos líneas que se encuentran. No se atan: se reconocen."
+    },
+    {
+      id: "kept-letter",
+      name: "Carta guardada",
+      category: "Amor",
+      rarity: "Fácil",
+      size: "Mediano",
+      ink: 3,
+      market: 95,
+      clean: 115,
+      story: "Un sobre cerrado. El amor a veces es no abrir antes de tiempo."
+    },
+    {
+      id: "two-cups",
+      name: "Dos tazas",
+      category: "Amor",
+      rarity: "Fácil",
+      size: "Pequeño",
+      ink: 2,
+      market: 80,
+      clean: 95,
+      story: "Dos tazas sobre una mesa. Recuerdan una conversación que salvó una noche."
+    },
+    {
+      id: "warm-ring",
+      name: "Anillo tibio",
+      category: "Amor",
+      rarity: "Fácil",
+      size: "Pequeño",
+      ink: 3,
+      market: 90,
+      clean: 110,
+      story: "Un anillo sin piedra. El valor estaba en la mano que lo sostuvo."
+    },
+    {
+      id: "house-key",
+      name: "Llave de casa",
+      category: "Familia",
+      rarity: "Moderada",
+      size: "Pequeño",
+      ink: 4,
+      market: 125,
+      clean: 140,
+      story: "Una llave gastada. Abre una puerta donde todavía se dice tu nombre de infancia."
+    },
+    {
+      id: "table-circle",
+      name: "Mesa redonda",
+      category: "Familia",
+      rarity: "Moderada",
+      size: "Mediano",
+      ink: 4,
+      market: 130,
+      clean: 145,
+      story: "Platos vacíos en círculo. La familia también es quien se sienta aunque falte alguien."
+    },
+    {
+      id: "inherited-stitch",
+      name: "Puntada heredada",
+      category: "Familia",
+      rarity: "Moderada",
+      size: "Pequeño",
+      ink: 4,
+      market: 120,
+      clean: 135,
+      story: "Una costura que viene de otra mano. No obliga a repetir la historia: permite continuarla."
+    },
+    {
+      id: "name-bracelet",
+      name: "Pulsera de nombres",
+      category: "Familia",
+      rarity: "Moderada",
+      size: "Mediano",
+      ink: 4,
+      market: 135,
+      clean: 150,
+      story: "Iniciales pequeñas. Cada letra es alguien que te sostuvo sin pedir escenario."
+    },
+    {
+      id: "night-note",
+      name: "Nota nocturna",
+      category: "Música",
+      rarity: "Moderada",
+      size: "Pequeño",
+      ink: 3,
+      market: 115,
+      clean: 130,
+      story: "Una corchea sola. Suena cuando la ciudad baja el volumen y queda lo verdadero."
+    },
+    {
+      id: "broken-drum",
+      name: "Tambor rajado",
+      category: "Música",
+      rarity: "Moderada",
+      size: "Mediano",
+      ink: 4,
+      market: 130,
+      clean: 145,
+      story: "Un parche partido que todavía marca el pulso. La música no necesita estar intacta para acompañar."
+    },
+    {
+      id: "silent-violin",
+      name: "Violín en silencio",
+      category: "Música",
+      rarity: "Moderada",
+      size: "Mediano",
+      ink: 4,
+      market: 125,
+      clean: 140,
+      story: "Un violín sin arco. Recuerda una canción que alguien cantó para no llorar."
+    },
+    {
+      id: "radio-static",
+      name: "Radio con estática",
+      category: "Música",
+      rarity: "Moderada",
+      size: "Pequeño",
+      ink: 3,
+      market: 110,
+      clean: 125,
+      story: "Entre el ruido hay una voz. El tatuaje es el esfuerzo de sintonizarla."
+    },
+    {
+      id: "stopped-watch",
+      name: "Reloj detenido",
+      category: "Tiempo",
+      rarity: "Moderada",
+      size: "Pequeño",
+      ink: 4,
+      market: 130,
+      clean: 140,
+      story: "Las agujas se quedaron en un minuto. No para volver: para no olvidar."
+    },
+    {
+      id: "calendar-leaf",
+      name: "Hoja de almanaque",
+      category: "Tiempo",
+      rarity: "Moderada",
+      size: "Pequeño",
+      ink: 3,
+      market: 115,
+      clean: 130,
+      story: "Un día marcado. A veces una fecha basta para cambiar el resto del año."
+    },
+    {
+      id: "slow-spiral",
+      name: "Espiral lenta",
+      category: "Tiempo",
+      rarity: "Moderada",
+      size: "Mediano",
+      ink: 4,
+      market: 135,
+      clean: 150,
+      story: "Una espiral que no se apura. Enseña que sanar también tiene ritmo."
+    },
+    {
+      id: "ember-seed",
+      name: "Semilla de brasa",
+      category: "Elementos",
+      rarity: "Muy difícil",
+      size: "Pequeño",
+      ink: 7,
+      market: 260,
+      clean: 270,
+      story: "Una semilla con fuego adentro. No quema: espera el momento de dar calor."
+    },
+    {
+      id: "tide-mark",
+      name: "Marca de marea",
+      category: "Elementos",
+      rarity: "Muy difícil",
+      size: "Mediano",
+      ink: 7,
+      market: 270,
+      clean: 280,
+      story: "Una línea de agua en la piel. Lo que sube también baja, y eso también es vida."
+    },
+    {
+      id: "open-lung",
+      name: "Pulmón de aire",
+      category: "Elementos",
+      rarity: "Muy difícil",
+      size: "Mediano",
+      ink: 8,
+      market: 280,
+      clean: 290,
+      story: "Un soplo dibujado. Recuerda el día en que alguien volvió a respirar hondo."
+    },
+    {
+      id: "clay-hand",
+      name: "Mano de barro",
+      category: "Elementos",
+      rarity: "Muy difícil",
+      size: "Grande",
+      ink: 8,
+      market: 290,
+      clean: 300,
+      story: "Barro en los dedos. Crear también es ensuciarse y no huir."
+    },
+    {
+      id: "wish-lantern",
+      name: "Farol de deseo",
+      category: "Sueños",
+      rarity: "Moderada",
+      size: "Pequeño",
+      ink: 4,
+      market: 130,
+      clean: 145,
+      story: "Un farol que sube. El deseo no se cumple solo: se acompaña."
+    },
+    {
+      id: "cloud-stair",
+      name: "Escalera de nube",
+      category: "Sueños",
+      rarity: "Moderada",
+      size: "Mediano",
+      ink: 4,
+      market: 140,
+      clean: 155,
+      story: "Peldaños que no tocan el suelo. Sirven para imaginar, no para escapar."
+    },
+    {
+      id: "sleeping-star",
+      name: "Estrella dormida",
+      category: "Sueños",
+      rarity: "Moderada",
+      size: "Pequeño",
+      ink: 3,
+      market: 120,
+      clean: 135,
+      story: "Una estrella con los ojos cerrados. Incluso el sueño guarda luz."
+    },
+    {
+      id: "glyph-door",
+      name: "Puerta de glifos",
+      category: "Historia",
+      rarity: "Moderada",
+      size: "Mediano",
+      ink: 5,
+      market: 150,
+      clean: 165,
+      story: "Signos antiguos alrededor de un umbral. Entrar pide respeto, no prisa."
+    },
+    {
+      id: "broken-tablet",
+      name: "Tablilla rota",
+      category: "Historia",
+      rarity: "Moderada",
+      size: "Pequeño",
+      ink: 4,
+      market: 140,
+      clean: 150,
+      story: "Falta un fragmento. La historia incompleta igual merece ser cuidada."
+    },
+    {
+      id: "ancestor-mask",
+      name: "Máscara ancestral",
+      category: "Historia",
+      rarity: "Difícil",
+      size: "Mediano",
+      ink: 6,
+      market: 190,
+      clean: 185,
+      story: "Un rostro que no es el tuyo y aun así te mira. Heredar no es copiar."
+    },
+    {
+      id: "gear-heart",
+      name: "Corazón de engranaje",
+      category: "Tecnología",
+      rarity: "Difícil",
+      size: "Mediano",
+      ink: 6,
+      market: 200,
+      clean: 205,
+      story: "Un corazón mecánico. Late porque alguien decidió repararlo, no reemplazarlo."
+    },
+    {
+      id: "signal-bird",
+      name: "Pájaro de señal",
+      category: "Tecnología",
+      rarity: "Difícil",
+      size: "Pequeño",
+      ink: 5,
+      market: 180,
+      clean: 175,
+      story: "Un ave hecha de antenas. Busca conexión en una ciudad llena de ruido."
+    },
+    {
+      id: "quiet-server",
+      name: "Servidor quieto",
+      category: "Tecnología",
+      rarity: "Difícil",
+      size: "Grande",
+      ink: 7,
+      market: 230,
+      clean: 240,
+      story: "Luces que parpadean en silencio. Guardan historias que nadie mira de día."
+    },
+    {
+      id: "breath-circle",
+      name: "Círculo de aliento",
+      category: "Espiritualidad",
+      rarity: "Difícil",
+      size: "Mediano",
+      ink: 6,
+      market: 210,
+      clean: 215,
+      story: "Un círculo abierto. Completarlo es aceptar que el centro también necesita aire."
+    },
+    {
+      id: "empty-bowl",
+      name: "Cuenco vacío",
+      category: "Espiritualidad",
+      rarity: "Difícil",
+      size: "Pequeño",
+      ink: 5,
+      market: 185,
+      clean: 180,
+      story: "Un cuenco sin ofrenda. A veces lo sagrado es hacer espacio."
+    },
+    {
+      id: "path-beads",
+      name: "Cuentas del camino",
+      category: "Espiritualidad",
+      rarity: "Difícil",
+      size: "Mediano",
+      ink: 6,
+      market: 200,
+      clean: 200,
+      story: "Cuentas gastadas. Cada una es una pregunta que no se contestó de golpe."
+    },
+    {
+      id: "open-cage",
+      name: "Jaula abierta",
+      category: "Libertad",
+      rarity: "Moderada",
+      size: "Mediano",
+      ink: 4,
+      market: 145,
+      clean: 155,
+      story: "La puerta está abierta. Salir igual da miedo, y eso no te hace menos libre."
+    },
+    {
+      id: "cut-ribbon",
+      name: "Cinta cortada",
+      category: "Libertad",
+      rarity: "Moderada",
+      size: "Pequeño",
+      ink: 3,
+      market: 120,
+      clean: 135,
+      story: "Una cinta de llegada partida. La meta cambió, y eso también es victoria."
+    },
+    {
+      id: "wing-scar",
+      name: "Cicatriz de ala",
+      category: "Libertad",
+      rarity: "Moderada",
+      size: "Mediano",
+      ink: 4,
+      market: 150,
+      clean: 160,
+      story: "Un ala marcada. Volar no borra el golpe: lo vuelve parte del impulso."
+    },
+    {
+      id: "sealed-letter",
+      name: "Carta sellada",
+      category: "Misterio",
+      rarity: "Difícil",
+      size: "Pequeño",
+      ink: 5,
+      market: 180,
+      clean: 175,
+      story: "Lacre intacto. Hay verdades que se abren cuando estás listo, no cuando tienes prisa."
+    },
+    {
+      id: "mirror-shard",
+      name: "Esquirla de espejo",
+      category: "Misterio",
+      rarity: "Difícil",
+      size: "Pequeño",
+      ink: 6,
+      market: 195,
+      clean: 185,
+      story: "Un fragmento que no refleja la cara: refleja la pregunta."
+    },
+    {
+      id: "hidden-stair",
+      name: "Escalera oculta",
+      category: "Misterio",
+      rarity: "Difícil",
+      size: "Mediano",
+      ink: 6,
+      market: 205,
+      clean: 195,
+      story: "Peldaños detrás de una pared. El misterio a veces es un camino, no un truco."
+    },
+    {
+      id: "twin-knot",
+      name: "Nudo gemelo",
+      category: "Amistad",
+      rarity: "Fácil",
+      size: "Pequeño",
+      ink: 2,
+      market: 80,
+      clean: 95,
+      story: "Dos nudos iguales. Uno no se deshace sin que el otro lo sienta."
+    },
+    {
+      id: "shared-umbrella",
+      name: "Paraguas compartido",
+      category: "Amistad",
+      rarity: "Fácil",
+      size: "Mediano",
+      ink: 3,
+      market: 90,
+      clean: 110,
+      story: "Un paraguas para dos. La amistad también es mojarse un poco menos juntos."
+    },
+    {
+      id: "late-call",
+      name: "Llamada tarde",
+      category: "Amistad",
+      rarity: "Fácil",
+      size: "Pequeño",
+      ink: 2,
+      market: 85,
+      clean: 100,
+      story: "Un teléfono que sonó cuando hacía falta. Alguien se quedó del otro lado."
+    },
+    {
+      id: "odd-angle",
+      name: "Ángulo impar",
+      category: "Innovación",
+      rarity: "Difícil",
+      size: "Mediano",
+      ink: 6,
+      market: 200,
+      clean: 190,
+      story: "Una línea que no sigue la regla. A veces la salida está torcida a propósito."
+    },
+    {
+      id: "paper-machine",
+      name: "Máquina de papel",
+      category: "Innovación",
+      rarity: "Difícil",
+      size: "Pequeño",
+      ink: 5,
+      market: 185,
+      clean: 180,
+      story: "Engranajes de origami. Lo frágil también puede inventar movimiento."
+    },
+    {
+      id: "new-constellation",
+      name: "Constelación nueva",
+      category: "Innovación",
+      rarity: "Difícil",
+      size: "Grande",
+      ink: 7,
+      market: 220,
+      clean: 230,
+      story: "Estrellas unidas de otra manera. Inventar un cielo también es un acto de valor."
+    },
+    {
+      id: "mended-bowl",
+      name: "Cuenco reparado",
+      category: "Resiliencia",
+      rarity: "Fácil",
+      size: "Pequeño",
+      ink: 3,
+      market: 95,
+      clean: 115,
+      story: "Grietas doradas. Lo roto puede volver a sostener, distinto y entero."
+    },
+    {
+      id: "second-step",
+      name: "Segundo paso",
+      category: "Resiliencia",
+      rarity: "Fácil",
+      size: "Mediano",
+      ink: 3,
+      market: 100,
+      clean: 120,
+      story: "Una huella después de una caída. Levantarse cuenta más que no haber caído."
+    },
+    {
+      id: "bent-reed",
+      name: "Junco doblado",
+      category: "Resiliencia",
+      rarity: "Fácil",
+      size: "Pequeño",
+      ink: 2,
+      market: 85,
+      clean: 105,
+      story: "El junco se dobla y no se parte. La fuerza a veces es ceder a tiempo."
+    },
+    {
+      id: "chain-link",
+      name: "Eslabón vivo",
+      category: "Cadenas",
+      rarity: "Muy difícil",
+      size: "Mediano",
+      ink: 8,
+      market: 300,
+      clean: 310,
+      story: "Un eslabón que no encierra: conecta. La cadena también puede ser un puente."
+    },
+    {
+      id: "bound-hands",
+      name: "Manos atadas",
+      category: "Cadenas",
+      rarity: "Muy difícil",
+      size: "Mediano",
+      ink: 8,
+      market: 310,
+      clean: 320,
+      story: "Cuerdas flojas. Recuerdan un tiempo de no poder, y el día en que se aflojaron."
+    },
+    {
+      id: "story-lock",
+      name: "Candado de cuento",
+      category: "Cadenas",
+      rarity: "Muy difícil",
+      size: "Pequeño",
+      ink: 7,
+      market: 280,
+      clean: 290,
+      story: "Un candado con forma de libro. Algunas historias se abren con paciencia, no con fuerza."
+    },
+    {
+      id: "tale-fox",
+      name: "Zorro del cuento",
+      category: "Cuentos",
+      rarity: "Muy difícil",
+      size: "Mediano",
+      ink: 8,
+      market: 300,
+      clean: 305,
+      story: "Un zorro que cambia de forma. Enseña que la astucia puede servir para cuidar."
+    },
+    {
+      id: "glass-slipper-neon",
+      name: "Zapato de neón",
+      category: "Cuentos",
+      rarity: "Muy difícil",
+      size: "Pequeño",
+      ink: 7,
+      market: 285,
+      clean: 295,
+      story: "Un zapato que brilla en el asfalto. El cuento sigue, aunque la ciudad sea otra."
+    },
+    {
+      id: "well-of-tales",
+      name: "Pozo de relatos",
+      category: "Cuentos",
+      rarity: "Muy difícil",
+      size: "Grande",
+      ink: 9,
+      market: 340,
+      clean: 350,
+      story: "Un pozo del que salen voces. Cada historia sacada alivia a quien la cargaba."
+    },
+    {
+      id: "ink-bridge",
+      name: "Puente de tinta",
+      category: "Viaje",
+      rarity: "Moderada",
+      size: "Grande",
+      ink: 5,
+      market: 160,
+      clean: 170,
+      story: "Un puente escrito, no construido. Cruzarlo es aceptar que el otro lado también existe."
+    },
+    {
+      id: "quiet-crown",
+      name: "Corona quieta",
+      category: "Sabiduría",
+      rarity: "Difícil",
+      size: "Pequeño",
+      ink: 6,
+      market: 195,
+      clean: 190,
+      story: "Una corona sin brillo. Mandar sobre uno mismo pesa más que mandar sobre otros."
+    },
+    {
+      id: "rain-lantern",
+      name: "Farol bajo lluvia",
+      category: "Luz",
+      rarity: "Fácil",
+      size: "Mediano",
+      ink: 3,
+      market: 100,
+      clean: 120,
+      story: "Un farol que no se apaga con el agua. La claridad no necesita cielo seco."
+    },
+    {
+      id: "city-root",
+      name: "Raíz de asfalto",
+      category: "Naturaleza",
+      rarity: "Fácil",
+      size: "Mediano",
+      ink: 3,
+      market: 105,
+      clean: 125,
+      story: "Una raíz que parte el cemento. La vida insiste incluso donde la ciudad dijo que no."
+    },
+    {
+      id: "echo-mask",
+      name: "Máscara de eco",
+      category: "Sombras",
+      rarity: "Difícil",
+      size: "Mediano",
+      ink: 5,
+      market: 180,
+      clean: 190,
+      story: "Una máscara que repite lo que callas. Quitársela es el primer ritual."
+    },
+    {
+      id: "ally-mark",
+      name: "Marca de aliado",
+      category: "Amistad",
+      rarity: "Fácil",
+      size: "Pequeño",
+      ink: 3,
+      market: 95,
+      clean: 110,
+      story: "Una X pequeña junto a otra. Nadie sostiene la luz completamente solo."
+    },
+    {
+      id: "threshold-key",
+      name: "Llave del umbral",
+      category: "Misterio",
+      rarity: "Difícil",
+      size: "Pequeño",
+      ink: 6,
+      market: 200,
+      clean: 190,
+      story: "Abre una puerta que no estaba en el plano. El umbral siempre pide una decisión."
+    },
+    {
+      id: "last-echo",
+      name: "Último eco",
+      category: "Misterio",
+      rarity: "Difícil",
+      size: "Mediano",
+      ink: 6,
+      market: 210,
+      clean: 200,
+      story: "Una marca que aparece cuando casi todas las demás ya se fueron. Recuerda que siempre queda una historia por escuchar."
     }
   ],
 
@@ -922,10 +1862,306 @@ window.INK_DATA = {
       image: "plaza",
       flags: { chapter5Done: true },
       decisions: {
-        up: { text: "Salir a la ciudad con la alianza", next: "CITY", ink: 0.4, clean: 20, karma: 0, tone: "positive" },
-        left: { text: "Anotar los nombres en la bitácora", next: "CITY", ink: 0.3, clean: 16, karma: 0, tone: "careful" },
-        right: { text: "Pedir ya la siguiente misión", next: "CITY", ink: 0.4, clean: 12, karma: -1, tone: "risky" },
-        down: { text: "Quedarme un rato con el grupo", next: "CITY", ink: 0.2, clean: 10, karma: 0, tone: "negative" }
+        up: { text: "Pedir el siguiente ritual", next: "ch6-start", ink: 0.4, clean: 20, karma: 0, tone: "positive" },
+        left: { text: "Anotar los nombres y seguir", next: "ch6-start", ink: 0.3, clean: 16, karma: 0, tone: "careful" },
+        right: { text: "Pedir ya la siguiente misión", next: "ch6-start", ink: 0.4, clean: 12, karma: -1, tone: "risky" },
+        down: { text: "Quedarme un rato y presentarme igual", next: "ch6-start", ink: 0.2, clean: 10, karma: 0, tone: "negative" }
+      }
+    },
+    "ch6-start": {
+      speaker: "Thom",
+      title: "El ritual de remoción",
+      text: "La alianza sostiene la ciudad, pero Thom siente otra verdad: las sombras que lo acechan también viven adentro. El próximo paso no es solo colectivo. Es suyo.",
+      image: "thomBack",
+      flags: { chapter6Started: true },
+      decisions: {
+        up: { text: "Aceptar mirar hacia adentro", next: "ch6-dianna", ink: 0.4, clean: 16, karma: -1, tone: "positive" },
+        left: { text: "Preguntar si estoy listo", next: "ch6-dianna", ink: 0.3, clean: 12, karma: -1, tone: "careful" },
+        right: { text: "Pedir el ritual ahora mismo", next: "ch6-prepare", ink: 0.4, clean: 10, karma: -2, tone: "risky" },
+        down: { text: "Dudar, pero no irme", next: "ch6-dianna", ink: 0.1, clean: 8, karma: -1, tone: "negative" }
+      }
+    },
+    "ch6-dianna": {
+      speaker: "Dianna",
+      title: "La lucha de adentro",
+      text: "Dianna lo mira sin apuro. “La lucha más grande es la que llevamos dentro. Los demás pueden sostenerte, pero cada uno tiene que enfrentar sus propios ecos.”",
+      image: "window",
+      decisions: {
+        up: { text: "Pedir hacer el ritual a mi manera", next: "ch6-prepare", ink: 0.4, clean: 18, karma: -1, tone: "positive" },
+        left: { text: "Pedir que me acompañen hasta la puerta", next: "ch6-prepare", ink: 0.3, clean: 14, karma: -1, tone: "careful" },
+        right: { text: "Decir que puedo hacerlo solo", next: "ch6-prepare", ink: 0.4, clean: 12, karma: -2, tone: "risky" },
+        down: { text: "Confesar que todavía tengo miedo", next: "ch6-prepare", ink: 0.2, clean: 10, karma: 0, tone: "negative" }
+      }
+    },
+    "ch6-prepare": {
+      speaker: "Limpiador Marcaris",
+      title: "Círculo de introspección",
+      text: "La sala se cierra en un círculo de luz tenue. Los Marcaris rodean a Thom, pero el ritual es suyo. Antes de empezar, tiene que mirar lo que la marca todavía guarda.",
+      image: "ritualAltar",
+      decisions: {
+        up: { text: "Sentarme y respirar hondo", next: "ch6-memory", ink: 0.4, clean: 16, karma: -1, tone: "positive" },
+        left: { text: "Pedir un momento de silencio", next: "ch6-memory", ink: 0.3, clean: 12, karma: -1, tone: "careful" },
+        right: { text: "Entrar al círculo sin esperar", next: "ch6-memory", ink: 0.4, clean: 10, karma: -2, tone: "risky" },
+        down: { text: "Cerrar los ojos y quedarme", next: "ch6-memory", ink: 0.1, clean: 8, karma: -1, tone: "negative" }
+      }
+    },
+    "ch6-memory": {
+      speaker: "Thom",
+      title: "Lo que la tinta recuerda",
+      text: "Llegan recuerdos: dolor, decisiones torcidas, y también victorias. La sombra que pesaba empieza a verse como una lección, no solo como una condena.",
+      image: "thomInk",
+      decisions: {
+        up: { text: "Mirar cada recuerdo sin huir", next: "ch6-release", ink: 0.5, clean: 18, karma: 0, tone: "positive" },
+        left: { text: "Nombrar solo lo que pueda sostener", next: "ch6-release", ink: 0.3, clean: 14, karma: -1, tone: "careful" },
+        right: { text: "Entrar hasta el fondo del miedo", next: "ch6-release", ink: 0.5, clean: 12, karma: -3, tone: "risky", minigame: "hypnosis" },
+        down: { text: "Dejar que pasen sin nombrarlos", next: "ch6-release", ink: 0.1, clean: 8, karma: -1, tone: "negative" }
+      }
+    },
+    "ch6-release": {
+      speaker: "Thom",
+      title: "Renacer sin borrar",
+      text: "La marca se afloja. No hay vacío: hay luz. Thom siente que toma el control de su relato. Las sombras pueden seguir ahí, pero ya puede mirarlas de frente.",
+      image: "temple",
+      decisions: {
+        up: { text: "Agradecer y levantarme", next: "ch6-end", ink: 0.5, clean: 22, karma: 0, tone: "positive" },
+        left: { text: "Pedir que lean el eco conmigo", next: "ch6-end", ink: 0.3, clean: 16, karma: 0, tone: "careful" },
+        right: { text: "Preguntar qué sombra queda", next: "ch6-end", ink: 0.4, clean: 12, karma: -1, tone: "risky" },
+        down: { text: "Quedarme un rato en silencio", next: "ch6-end", ink: 0.2, clean: 10, karma: 0, tone: "negative" }
+      }
+    },
+    "ch6-end": {
+      speaker: "Dianna",
+      title: "Mirar la sombra de frente",
+      text: "Dianna asiente. “No borraste tu historia. La reclamaste. La ciudad sigue abierta, y ahora caminas con menos miedo.”",
+      image: "thomProfile",
+      flags: { chapter6Done: true },
+      decisions: {
+        up: { text: "Salir a la ciudad más entero", next: "ch7-start", ink: 0.4, clean: 20, karma: 0, tone: "positive" },
+        left: { text: "Guardar el ritual en la bitácora", next: "ch7-start", ink: 0.3, clean: 16, karma: 0, tone: "careful" },
+        right: { text: "Pedir ya la siguiente misión", next: "ch7-start", ink: 0.4, clean: 12, karma: -1, tone: "risky" },
+        down: { text: "Caminar solo un rato", next: "ch7-start", ink: 0.2, clean: 10, karma: 0, tone: "negative" }
+      }
+    },
+    "ch7-start": {
+      speaker: "Thom",
+      title: "La epifanía",
+      text: "Elihas llega al grupo, joven y curioso. Thom reconoce en él la esperanza de sus inicios. El novato busca respuestas, y Thom siente que puede acompañarlo.",
+      image: "graffiti",
+      flags: { chapter7Started: true },
+      decisions: {
+        up: { text: "Ofrecerme como mentor", next: "ch7-fear", ink: 0.4, clean: 16, karma: 0, tone: "positive" },
+        left: { text: "Preguntarle qué lo trajo aquí", next: "ch7-fear", ink: 0.3, clean: 12, karma: 0, tone: "careful" },
+        right: { text: "Llevarlo ya a una misión", next: "ch7-lesson", ink: 0.4, clean: 10, karma: -2, tone: "risky" },
+        down: { text: "Quedarme cerca, sin prometer nada", next: "ch7-fear", ink: 0.1, clean: 8, karma: -1, tone: "negative" }
+      }
+    },
+    "ch7-fear": {
+      speaker: "Elihas",
+      title: "Marcas de fracaso",
+      text: "Elihas baja la voz. “A veces mis tatuajes son recordatorios de fracasos. No sé si voy a poder liberarme.” Thom recuerda haber pensado lo mismo.",
+      image: "window",
+      decisions: {
+        up: { text: "Contarle que yo también creía eso", next: "ch7-lesson", ink: 0.5, clean: 18, karma: 1, tone: "positive" },
+        left: { text: "Escucharlo sin interrumpir", next: "ch7-lesson", ink: 0.3, clean: 14, karma: 0, tone: "careful" },
+        right: { text: "Decirle que el miedo no espera", next: "ch7-lesson", ink: 0.4, clean: 12, karma: -2, tone: "risky" },
+        down: { text: "Admitir que todavía dudo a veces", next: "ch7-lesson", ink: 0.2, clean: 10, karma: 0, tone: "negative" }
+      }
+    },
+    "ch7-lesson": {
+      speaker: "Thom",
+      title: "La lección de la tinta",
+      text: "“Cada marca es parte de la historia”, dice Thom. “No se trata solo de sacarla. Hay que entender lo que enseña antes de dejarla ir.”",
+      image: "thomInk",
+      decisions: {
+        up: { text: "Caminar con él por la ciudad", next: "ch7-walk", ink: 0.4, clean: 16, karma: 0, tone: "positive" },
+        left: { text: "Pedirle que elija una sola marca", next: "ch7-walk", ink: 0.3, clean: 12, karma: 0, tone: "careful" },
+        right: { text: "Ayudarlo a enfrentar una ya", next: "ch7-walk", ink: 0.5, clean: 10, karma: -3, tone: "risky", minigame: "tetris" },
+        down: { text: "Dejar que el silencio haga el resto", next: "ch7-walk", ink: 0.1, clean: 8, karma: -1, tone: "negative" }
+      }
+    },
+    "ch7-walk": {
+      speaker: "Elihas",
+      title: "Quiero limpiar mis historias",
+      text: "En una calle de neón, Elihas se detiene. “Quiero aprender a limpiar mis historias. Quiero enfrentar mis sombras.” Thom siente que su lugar es este.",
+      image: "neonAlley",
+      decisions: {
+        up: { text: "Prometer acompañarlo en cada paso", next: "ch7-call", ink: 0.5, clean: 18, karma: 1, tone: "positive" },
+        left: { text: "Preguntar qué sombra pesa más", next: "ch7-call", ink: 0.3, clean: 14, karma: 0, tone: "careful" },
+        right: { text: "Proponer empezar esta misma noche", next: "ch7-call", ink: 0.4, clean: 12, karma: -2, tone: "risky" },
+        down: { text: "Asentir, todavía midiendo el peso", next: "ch7-call", ink: 0.2, clean: 10, karma: 0, tone: "negative" }
+      }
+    },
+    "ch7-call": {
+      speaker: "Thom",
+      title: "Sabiduría eterna",
+      text: "“Eres valiente”, dice Thom. “No se trata solo de remover tinta. Se trata de adquirir sabiduría. Juntos podemos ayudar a otros a encontrar la luz.”",
+      image: "temple",
+      decisions: {
+        up: { text: "Aceptar el llamado de los Marcaris", next: "ch7-end", ink: 0.5, clean: 22, karma: 0, tone: "positive" },
+        left: { text: "Anotar la misión antes de jurarla", next: "ch7-end", ink: 0.3, clean: 16, karma: 0, tone: "careful" },
+        right: { text: "Pedir la primera misión compartida", next: "ch7-end", ink: 0.4, clean: 12, karma: -1, tone: "risky" },
+        down: { text: "Quedarme un momento con la certeza", next: "ch7-end", ink: 0.2, clean: 10, karma: 0, tone: "negative" }
+      }
+    },
+    "ch7-end": {
+      speaker: "Elihas",
+      title: "El camino correcto",
+      text: "Elihas asiente. La epifanía queda clara: Thom no limpia solo su piel. Su misión es ayudar a quien busca la luz entre las sombras.",
+      image: "plaza",
+      flags: { chapter7Done: true },
+      decisions: {
+        up: { text: "Salir a la ciudad con Elihas", next: "ch8-start", ink: 0.4, clean: 20, karma: 0, tone: "positive" },
+        left: { text: "Guardar la lección en la bitácora", next: "ch8-start", ink: 0.3, clean: 16, karma: 0, tone: "careful" },
+        right: { text: "Pedir ya la siguiente misión", next: "ch8-start", ink: 0.4, clean: 12, karma: -1, tone: "risky" },
+        down: { text: "Caminar un rato en silencio", next: "ch8-start", ink: 0.2, clean: 10, karma: 0, tone: "negative" }
+      }
+    },
+    "ch8-start": {
+      speaker: "Thom",
+      title: "La batalla final",
+      text: "El momento llega. Thom reúne a Braston, Elihas, Yonas y Dianna. Cada uno trae su historia. Juntos pueden enfrentar las sombras de afuera y las de adentro.",
+      image: "warrior",
+      flags: { chapter8Started: true },
+      decisions: {
+        up: { text: "Pedir que luchemos juntos", next: "ch8-allies", ink: 0.4, clean: 16, karma: 0, tone: "positive" },
+        left: { text: "Preguntar cómo se sostiene el grupo", next: "ch8-allies", ink: 0.3, clean: 12, karma: 0, tone: "careful" },
+        right: { text: "Salir ya al centro de la ciudad", next: "ch8-chaos", ink: 0.4, clean: 10, karma: -2, tone: "risky" },
+        down: { text: "Quedarme, aunque sienta miedo", next: "ch8-allies", ink: 0.1, clean: 8, karma: -1, tone: "negative" }
+      }
+    },
+    "ch8-allies": {
+      speaker: "Dianna",
+      title: "Un frente unido",
+      text: "Dianna mira al grupo. “Nadie pelea solo esta noche. Cada historia que compartimos es una luz. Si nos soltamos, la sombra gana terreno.”",
+      image: "cloak",
+      decisions: {
+        up: { text: "Tomar mi lugar junto a ellos", next: "ch8-chaos", ink: 0.5, clean: 18, karma: 0, tone: "positive" },
+        left: { text: "Revisar que nadie quede atrás", next: "ch8-chaos", ink: 0.3, clean: 14, karma: 0, tone: "careful" },
+        right: { text: "Adelantarme hacia el caos", next: "ch8-chaos", ink: 0.4, clean: 12, karma: -2, tone: "risky" },
+        down: { text: "Confesar que todavía tiemblo", next: "ch8-chaos", ink: 0.2, clean: 10, karma: 0, tone: "negative" }
+      }
+    },
+    "ch8-chaos": {
+      speaker: "Braston",
+      title: "Sombras en el centro",
+      text: "En el corazón de la ciudad, las sombras toman forma. Se alimentan del miedo. Braston cierra filas. “Recuerda las historias. Ahí está nuestra fuerza.”",
+      image: "neonAlley",
+      decisions: {
+        up: { text: "Sostener la línea con el grupo", next: "ch8-doubt", ink: 0.4, clean: 18, karma: -1, tone: "positive" },
+        left: { text: "Cubrir a quien esté más expuesto", next: "ch8-doubt", ink: 0.3, clean: 14, karma: -1, tone: "careful" },
+        right: { text: "Entrar de frente contra la sombra", next: "ch8-doubt", ink: 0.5, clean: 12, karma: -3, tone: "risky", minigame: "targets" },
+        down: { text: "Pedir ayuda y no soltar a nadie", next: "ch8-doubt", ink: 0.2, clean: 10, karma: -1, tone: "negative" }
+      }
+    },
+    "ch8-doubt": {
+      speaker: "Thom",
+      title: "La sombra de la duda",
+      text: "Frente a Thom aparece la duda, con forma de miedos y fracasos. “No eres más que un eco”, grita. Dianna le enseñó a honrar la historia.",
+      image: "marked",
+      decisions: {
+        up: { text: "Mirar la duda sin huir", next: "ch8-light", ink: 0.5, clean: 18, karma: 0, tone: "positive" },
+        left: { text: "Recordar las palabras de Dianna", next: "ch8-light", ink: 0.3, clean: 14, karma: 0, tone: "careful" },
+        right: { text: "Enfrentarla hasta el fondo", next: "ch8-light", ink: 0.5, clean: 12, karma: -3, tone: "risky", minigame: "hypnosis" },
+        down: { text: "Admitir el miedo y quedarme", next: "ch8-light", ink: 0.1, clean: 8, karma: -1, tone: "negative" }
+      }
+    },
+    "ch8-light": {
+      speaker: "Thom",
+      title: "Te reconozco",
+      text: "Thom extiende la mano, sin odio. “Te reconozco como parte de mí, pero no me vas a definir. Soy más que mis heridas.” La sombra se vuelve luz.",
+      image: "temple",
+      decisions: {
+        up: { text: "Dejar que la luz se quede", next: "ch8-end", ink: 0.5, clean: 22, karma: 0, tone: "positive" },
+        left: { text: "Mirar a mis amigos primero", next: "ch8-end", ink: 0.3, clean: 16, karma: 0, tone: "careful" },
+        right: { text: "Preguntar qué sombra queda", next: "ch8-end", ink: 0.4, clean: 12, karma: -1, tone: "risky" },
+        down: { text: "Quedarme un rato en silencio", next: "ch8-end", ink: 0.2, clean: 10, karma: 0, tone: "negative" }
+      }
+    },
+    "ch8-end": {
+      speaker: "Dianna",
+      title: "El brillo vuelve",
+      text: "La ciudad recupera su brillo. Dianna mira el horizonte. “Esta batalla deja cicatrices. El camino de los Marcaris apenas empieza, y ya no caminas solo.”",
+      image: "plaza",
+      flags: { chapter8Done: true },
+      decisions: {
+        up: { text: "Salir a la ciudad con el grupo", next: "ch9-start", ink: 0.4, clean: 20, karma: 0, tone: "positive" },
+        left: { text: "Guardar la batalla en la bitácora", next: "ch9-start", ink: 0.3, clean: 16, karma: 0, tone: "careful" },
+        right: { text: "Pedir ya la siguiente misión", next: "ch9-start", ink: 0.4, clean: 12, karma: -1, tone: "risky" },
+        down: { text: "Caminar un rato entre las luces", next: "ch9-start", ink: 0.2, clean: 10, karma: 0, tone: "negative" }
+      }
+    },
+    "ch9-start": {
+      speaker: "Thom",
+      title: "El ciclo eterno",
+      text: "La oscuridad cedió, pero al caminar Thom siente un déjà vu. Las calles se parecen a las del primer día. El ciclo no se cerró: volvió a abrirse.",
+      image: "dusk",
+      flags: { chapter9Started: true },
+      decisions: {
+        up: { text: "Seguir caminando con atención", next: "ch9-streets", ink: 0.4, clean: 16, karma: 0, tone: "positive" },
+        left: { text: "Anotar lo que se repite", next: "ch9-streets", ink: 0.3, clean: 12, karma: 0, tone: "careful" },
+        right: { text: "Buscar ya el próximo encuentro", next: "ch9-faces", ink: 0.4, clean: 10, karma: -2, tone: "risky" },
+        down: { text: "Dudar si todo vuelve a empezar", next: "ch9-streets", ink: 0.1, clean: 8, karma: -1, tone: "negative" }
+      }
+    },
+    "ch9-streets": {
+      speaker: "La ciudad",
+      title: "Calles que se tuercen",
+      text: "El asfalto cambia de forma bajo los pies. Un callejón se vuelve plaza, y la plaza vuelve a ser callejón. El laberinto no atrapa: ofrece otra vuelta.",
+      image: "fog",
+      decisions: {
+        up: { text: "Aceptar la vuelta como aprendizaje", next: "ch9-faces", ink: 0.4, clean: 18, karma: 0, tone: "positive" },
+        left: { text: "Mirar antes de elegir esquina", next: "ch9-faces", ink: 0.3, clean: 14, karma: 0, tone: "careful" },
+        right: { text: "Entrar al giro más cerrado", next: "ch9-faces", ink: 0.4, clean: 12, karma: -2, tone: "risky" },
+        down: { text: "Caminar aunque no reconozca el rumbo", next: "ch9-faces", ink: 0.2, clean: 10, karma: 0, tone: "negative" }
+      }
+    },
+    "ch9-faces": {
+      speaker: "Yonas",
+      title: "Rostros que vuelven",
+      text: "En cada esquina hay gente con marcas propias. Algunos caminan resignados. Otros todavía tienen una chispa. Yonas sonríe: “La lucha no termina. Cambia de cara.”",
+      image: "canal",
+      decisions: {
+        up: { text: "Acercarme a quien todavía busca luz", next: "ch9-chance", ink: 0.5, clean: 18, karma: 1, tone: "positive" },
+        left: { text: "Escuchar sin apurar a nadie", next: "ch9-chance", ink: 0.3, clean: 14, karma: 0, tone: "careful" },
+        right: { text: "Ofrecer ayuda aunque no me pidan", next: "ch9-chance", ink: 0.4, clean: 12, karma: -2, tone: "risky" },
+        down: { text: "Seguir, guardando lo que vi", next: "ch9-chance", ink: 0.1, clean: 8, karma: -1, tone: "negative" }
+      }
+    },
+    "ch9-chance": {
+      speaker: "Dianna",
+      title: "Una oportunidad, no una trampa",
+      text: "Dianna se detiene. “Cada repetición trae otra historia. Tu papel como Marcaris importa más ahora: ayudar a otros a encontrar luz en lo sombrío.”",
+      image: "sagePlaza",
+      decisions: {
+        up: { text: "Aceptar acompañar a quien llegue", next: "ch9-gift", ink: 0.5, clean: 18, karma: 0, tone: "positive" },
+        left: { text: "Preguntar cómo se ayuda sin imponer", next: "ch9-gift", ink: 0.3, clean: 14, karma: 0, tone: "careful" },
+        right: { text: "Salir ya a buscar a alguien", next: "ch9-gift", ink: 0.5, clean: 12, karma: -3, tone: "risky", minigame: "tetris" },
+        down: { text: "Asentir, todavía midiendo el peso", next: "ch9-gift", ink: 0.2, clean: 10, karma: 0, tone: "negative" }
+      }
+    },
+    "ch9-gift": {
+      speaker: "Thom",
+      title: "Renacer otra vez",
+      text: "Thom entiende que la eternidad del viaje no es una carga. Es un regalo: crecer en cada vuelta, con la comunidad como refugio y la ciudad como taller.",
+      image: "moon",
+      decisions: {
+        up: { text: "Agradecer y seguir con el grupo", next: "ch9-end", ink: 0.5, clean: 22, karma: 0, tone: "positive" },
+        left: { text: "Guardar esta certeza en silencio", next: "ch9-end", ink: 0.3, clean: 16, karma: 0, tone: "careful" },
+        right: { text: "Pedir la próxima historia ya", next: "ch9-end", ink: 0.4, clean: 12, karma: -1, tone: "risky" },
+        down: { text: "Quedarme un momento en la noche", next: "ch9-end", ink: 0.2, clean: 10, karma: 0, tone: "negative" }
+      }
+    },
+    "ch9-end": {
+      speaker: "Thom",
+      title: "Un paso a la vez",
+      text: "En el horizonte hay luz y sombra. Thom sabe que está listo. El ciclo sigue, y cada encuentro puede ser una nueva historia para compartir.",
+      image: "plaza",
+      flags: { chapter9Done: true },
+      decisions: {
+        up: { text: "Salir a la ciudad abierta", next: "CITY", ink: 0.4, clean: 20, karma: 0, tone: "positive" },
+        left: { text: "Anotar el ciclo en la bitácora", next: "CITY", ink: 0.3, clean: 16, karma: 0, tone: "careful" },
+        right: { text: "Buscar ya el próximo encuentro", next: "CITY", ink: 0.4, clean: 12, karma: -1, tone: "risky" },
+        down: { text: "Caminar un rato, sin apuro", next: "CITY", ink: 0.2, clean: 10, karma: 0, tone: "negative" }
       }
     }
   },

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Tatuaje pendiente">
+  <rect width="256" height="256" fill="#12151c"/>
+  <rect x="18" y="18" width="220" height="220" rx="18" fill="none" stroke="#2a3344" stroke-width="4" stroke-dasharray="10 8"/>
+  <path d="M78 168c18-46 36-70 50-70s32 24 50 70" fill="none" stroke="#3d4a60" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="128" cy="92" r="16" fill="none" stroke="#3d4a60" stroke-width="8"/>
+  <path d="M96 188h64" stroke="#00f7ff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/>
+</svg>

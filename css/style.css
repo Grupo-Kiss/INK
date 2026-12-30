@@ -530,6 +530,36 @@ button, .choice, .icon-btn {
   gap: 4px;
 }
 
+.tile-art,
+.detail-art,
+.market-art {
+  display: block;
+  object-fit: cover;
+  background: #12151c;
+}
+
+.tile-art {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  margin-bottom: 4px;
+}
+
+.detail-art {
+  width: min(220px, 70%);
+  aspect-ratio: 1;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 247, 255, 0.18);
+  align-self: center;
+}
+
+.market-art {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  flex: 0 0 auto;
+}
+
 .tattoo-tile strong {
   color: var(--gold);
   font-size: 1.02rem;
@@ -574,6 +604,7 @@ button, .choice, .icon-btn {
   gap: 10px;
   padding: calc(16px + var(--safe-top)) 16px calc(16px + var(--safe-bottom));
   background: #07090f;
+  overflow: auto;
 }
 
 .tattoo-detail.active {
@@ -636,6 +667,10 @@ button, .choice, .icon-btn {
   border-radius: 14px;
   padding: 12px;
   cursor: pointer;
+}
+
+.market-row span {
+  flex: 1;
 }
 
 .market-row strong {
