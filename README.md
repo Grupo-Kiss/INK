@@ -16,7 +16,7 @@ Repositorio: [Grupo-Kiss/INK](https://github.com/Grupo-Kiss/INK)
 - Este: decisión arriesgada
 - Oeste: decisión conservadora
 - Sur: decisión pesimista
-- Bitácora: botón Bitácora en el título o en la partida, o tecla B. La colección tiene 100 tatuajes: al remover uno se ve su imagen, y al tocarlo se lee su historia
+- Bitácora: botón Bitácora en el título o en la partida, o tecla B. La colección tiene 100 tatuajes: al remover uno se ve su imagen, y al tocarlo se lee su historia. Puedes buscar y filtrar por estado o categoría
 - Decisiones: historial de cada elección, con dirección, efecto y un resumen de tu camino
 - Karma, Clean e INK: toca los números de arriba para leer qué hace cada uno
 - Pantalla completa: botón en el título, icono en la partida o tecla F

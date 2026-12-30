@@ -491,6 +491,22 @@ button, .choice, .icon-btn {
   font-size: 1.15rem;
 }
 
+.search-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.search-wrap input {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.28);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font: inherit;
+}
+
 .filter-row {
   display: flex;
   gap: 6px;
@@ -793,6 +809,12 @@ button, .choice, .icon-btn {
 }
 
 .dialog p { margin-bottom: 14px; line-height: 1.4; }
+
+.dialog-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
 
 .minigame {
   position: absolute;

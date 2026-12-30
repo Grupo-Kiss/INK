@@ -75,7 +75,8 @@
     ritualDelay: 0,
     musicOn: false,
     tutorialHidden: false,
-    lastCityImage: null
+    lastCityImage: null,
+    lastCityTitle: null
   });
 
   let state = defaultState();
@@ -84,6 +85,8 @@
   let busy = false;
   let bitacoraTab = "tattoos";
   let tattooFilter = "all";
+  let tattooCategory = "all";
+  let tattooQuery = "";
   let dialogQueue = [];
 
   const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -165,17 +168,21 @@
     showDialog(info.title, info.text);
   }
 
-  function showDialog(title, text) {
+  function showDialog(title, text, options = {}) {
     return new Promise((resolve) => {
       dialogQueue.push(resolve);
       els.dialogTitle.textContent = title;
       els.dialogText.textContent = text;
+      const extra = document.getElementById("dialog-bitacora");
+      if (extra) extra.hidden = !options.bitacora;
       els.dialog.classList.add("active");
     });
   }
 
   function closeDialog() {
     els.dialog.classList.remove("active");
+    const extra = document.getElementById("dialog-bitacora");
+    if (extra) extra.hidden = true;
     const resolve = dialogQueue.shift();
     if (resolve) resolve();
   }
@@ -290,16 +297,18 @@
     }
     if (state.pendingTattoo) {
       const tattoo = tattooById(state.pendingTattoo);
+      const cost = nextTattooCost();
       return {
         id: "ritual-city",
         speaker: "Limpiador Marcaris",
-        title: "Umbral de limpieza",
-        text: `Tienes suficientes puntos Clean para remover ${tattoo.name}. El ritual pide una última decisión: honrar la historia o arrancarla sin mirarla.`,
+        title: tattoo.name,
+        text: `Umbral de limpieza. El ritual pide ${cost} Clean para remover esta marca. Puedes honrar su historia, quitarla en silencio, venderla o esperar.`,
         image: "logo",
+        artSrc: tattooImageSrc(tattoo),
         decisions: {
-          up: { text: "Escuchar la historia y removerlo", next: "CITY", ink: 0.6, clean: -nextTattooCost(), karma: -1, tone: "positive", removeTattoo: tattoo.id },
-          left: { text: "Removerlo con cuidado, en silencio", next: "CITY", ink: 0.4, clean: -nextTattooCost(), karma: -1, tone: "careful", removeTattoo: tattoo.id },
-          right: { text: "Venderlo a un Marcaris desconocido", next: "CITY", ink: 0.8, clean: -Math.round(nextTattooCost() * 0.6), karma: -3, tone: "risky", removeTattoo: tattoo.id, sold: true },
+          up: { text: "Escuchar la historia y removerlo", next: "CITY", ink: 0.6, clean: -cost, karma: -1, tone: "positive", removeTattoo: tattoo.id },
+          left: { text: "Removerlo con cuidado, en silencio", next: "CITY", ink: 0.4, clean: -cost, karma: -1, tone: "careful", removeTattoo: tattoo.id },
+          right: { text: "Venderlo a un Marcaris desconocido", next: "CITY", ink: 0.8, clean: -Math.round(cost * 0.6), karma: -3, tone: "risky", removeTattoo: tattoo.id, sold: true },
           down: { text: "Todavía no estoy listo", next: "CITY", ink: -0.1, clean: 0, karma: -1, tone: "negative", skipTattoo: true }
         }
       };
@@ -317,11 +326,16 @@
       };
     }
 
-    const story = generateStory();
+    let story = generateStory();
+    for (let i = 0; i < 6 && capitalize(story.place) === state.lastCityTitle; i += 1) {
+      story = generateStory();
+    }
+    const title = capitalize(story.place);
+    state.lastCityTitle = title;
     return {
       id: "generated",
       speaker: "La ciudad",
-      title: capitalize(story.place),
+      title,
       text: story.text,
       image: pickCityImage(),
       decisions: {
@@ -399,7 +413,7 @@
   function renderCard() {
     const card = resolveCard();
     applyCardArrival(card);
-    els.art.style.backgroundImage = `url("${INK_DATA.images[card.image] || INK_DATA.images.fog}")`;
+    els.art.style.backgroundImage = `url("${card.artSrc || INK_DATA.images[card.image] || INK_DATA.images.fog}")`;
     els.speaker.textContent = card.speaker;
     els.titleText.textContent = card.title;
     els.text.textContent = card.text;
@@ -470,7 +484,7 @@
     if (decision.removeTattoo) {
       grantTattoo(decision.removeTattoo, decision.sold);
       state.pendingTattoo = null;
-      state.ritualDelay = 0;
+      state.ritualDelay = 4;
       state.skin = Math.max(0, state.skin - 1);
     }
     if (decision.skipTattoo) {
@@ -498,6 +512,17 @@
     state.nodeId = next;
     save();
     updateHud();
+
+    if (decision.removeTattoo) {
+      const recovered = tattooById(decision.removeTattoo);
+      await showDialog(
+        decision.sold ? "Tatuaje vendido" : "Historia recuperada",
+        decision.sold
+          ? `${recovered.name} pasó a un Marcaris. Su eco queda en la bitácora.`
+          : `${recovered.name} quedó guardado en la bitácora. La ciudad sigue abierta.`,
+        { bitacora: true }
+      );
+    }
 
     if (state.karma <= 0) {
       await reincarnate();
@@ -792,13 +817,26 @@
       { id: "sold", label: `Vendidas ${stats.sold}` },
       { id: "locked", label: `Selladas ${stats.total - stats.owned}` }
     ];
+    const query = tattooQuery.trim().toLowerCase();
     const items = INK_DATA.tattoos.filter((catalog) => {
       const owned = ownedTattoo(catalog.id);
-      if (tattooFilter === "kept") return owned && owned.status !== "vendido";
-      if (tattooFilter === "sold") return owned && owned.status === "vendido";
-      if (tattooFilter === "locked") return !owned;
-      return true;
+      if (tattooFilter === "kept" && !(owned && owned.status !== "vendido")) return false;
+      if (tattooFilter === "sold" && !(owned && owned.status === "vendido")) return false;
+      if (tattooFilter === "locked" && owned) return false;
+      if (tattooCategory !== "all" && catalog.category !== tattooCategory) return false;
+      if (!query) return true;
+      const haystack = `${catalog.name} ${catalog.category} ${catalog.rarity} ${owned ? owned.story : ""}`.toLowerCase();
+      return haystack.includes(query);
+    }).sort((a, b) => {
+      const rank = (catalog) => {
+        const owned = ownedTattoo(catalog.id);
+        if (owned && owned.status !== "vendido") return 0;
+        if (owned) return 1;
+        return 2;
+      };
+      return rank(a) - rank(b);
     });
+    const categories = ["all", ...new Set(INK_DATA.tattoos.map((tattoo) => tattoo.category))];
     els.bitacoraBody.innerHTML = `
       <article class="collection-hero">
         <div class="body-map">
@@ -814,8 +852,15 @@
           <span><b>${stats.market}</b> valor market</span>
         </div>
       </article>
+      <label class="search-wrap">
+        <span class="muted">Buscar</span>
+        <input id="tattoo-search" type="search" placeholder="Nombre, categoría o historia" value="${tattooQuery.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;")}" />
+      </label>
       <div class="filter-row">
         ${filters.map((filter) => `<button type="button" class="filter-chip ${tattooFilter === filter.id ? "active" : ""}" data-filter="${filter.id}">${filter.label}</button>`).join("")}
+      </div>
+      <div class="filter-row">
+        ${categories.map((category) => `<button type="button" class="filter-chip ${tattooCategory === category ? "active" : ""}" data-category="${category}">${category === "all" ? "Todas las categorías" : category}</button>`).join("")}
       </div>
       ${stats.owned ? "" : `<p class="muted empty-note">Todavía no removiste ningún tatuaje. Completa el ritual del primer nivel para abrir la primera historia.</p>`}
       ${items.length ? `<div class="tattoo-grid">${items.map(tattooTile).join("")}</div>` : `<p class="muted empty-note">No hay tatuajes en este filtro.</p>`}`;
@@ -825,6 +870,24 @@
         renderBitacora();
       };
     });
+    els.bitacoraBody.querySelectorAll("[data-category]").forEach((btn) => {
+      btn.onclick = () => {
+        tattooCategory = btn.dataset.category;
+        renderBitacora();
+      };
+    });
+    const search = document.getElementById("tattoo-search");
+    if (search) {
+      search.oninput = () => {
+        tattooQuery = search.value;
+        renderBitacora();
+        const again = document.getElementById("tattoo-search");
+        if (again) {
+          again.focus();
+          again.setSelectionRange(tattooQuery.length, tattooQuery.length);
+        }
+      };
+    }
     els.bitacoraBody.querySelectorAll("[data-tattoo]").forEach((btn) => {
       btn.onclick = () => openTattooDetail(btn.dataset.tattoo, btn.dataset.locked === "1");
     });
@@ -1032,6 +1095,13 @@
     document.addEventListener("fullscreenchange", syncFullscreenUi);
     document.addEventListener("webkitfullscreenchange", syncFullscreenUi);
     document.getElementById("dialog-ok").onclick = closeDialog;
+    const dialogBitacora = document.getElementById("dialog-bitacora");
+    if (dialogBitacora) {
+      dialogBitacora.onclick = () => {
+        closeDialog();
+        openBitacora();
+      };
+    }
     document.querySelectorAll(".hud .stat").forEach((btn) => {
       btn.onclick = () => showStatInfo(btn.dataset.info);
     });
